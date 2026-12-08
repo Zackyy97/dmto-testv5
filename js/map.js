@@ -2,7 +2,9 @@
     const root = document.querySelector('[data-loc]');
     if (!root) return;
 
-    const LOC = { lng: 1.3095117, lat: 45.8339494, zoom: 15 };
+    // Panazol (centre de la commune) et cadre de la zone d’intervention : 19, 23, nord 24, 87
+    const LOC = { lng: 1.3106, lat: 45.8394 };
+    const ZONE = { url: './assets/zone-intervention.geojson', bounds: [[0.335, 44.924], [2.611, 46.455]] };
     const HOURS = [
         [9, 12],
         [14, 16]
@@ -102,6 +104,32 @@
         return el;
     }
 
+    // Zone d’intervention : départements 19, 23, 87 en entier + nord de la Dordogne (arrondissement de Nontron)
+    async function showZone(m) {
+        let data;
+        try {
+            data = await (await fetch(ZONE.url)).json();
+        } catch (e) {
+            return;
+        }
+        m.addSource('zone', { type: 'geojson', data });
+        const inZone = ['!=', ['get', 'code'], '24-sud'];
+        m.addLayer({ id: 'zone-fill', type: 'fill', source: 'zone', filter: inZone, paint: { 'fill-color': '#8fd18a', 'fill-opacity': 0.14 } });
+        m.addLayer({ id: 'zone-line', type: 'line', source: 'zone', filter: ['all', inZone, ['!=', ['get', 'code'], '24']], paint: { 'line-color': '#8fd18a', 'line-width': 2 } });
+        m.addLayer({ id: 'zone-line-24', type: 'line', source: 'zone', filter: ['==', ['get', 'code'], '24'], paint: { 'line-color': '#8fd18a', 'line-width': 2, 'line-dasharray': [3, 2] } });
+        m.addLayer({ id: 'zone-rest', type: 'line', source: 'zone', filter: ['==', ['get', 'code'], '24-sud'], paint: { 'line-color': '#2b6cb0', 'line-width': 1, 'line-dasharray': [2, 2] } });
+        data.features.filter((f) => f.properties.lx).forEach((f) => {
+            const el = document.createElement('div');
+            el.className = 'loc-zone-label';
+            const small = box.clientWidth < 560; // petit écran : numéros seulement, pour ne pas surcharger
+            el.textContent = small ? f.properties.code + (f.properties.code === '24' ? ' ' + tr('nord') : '') : tr(f.properties.nom) + ' (' + f.properties.code + ')';
+            if (small) el.classList.add('is-short');
+            el.setAttribute('aria-hidden', 'true');
+            new window.maplibregl.Marker({ element: el }).setLngLat([f.properties.lx, f.properties.ly]).addTo(m);
+        });
+        m.fitBounds(ZONE.bounds, { padding: { top: 24, bottom: 24, right: 64, left: (padding().left || 24) }, duration: reduceMotion ? 0 : 900 });
+    }
+
     function showFail() {
         btn.removeAttribute('aria-busy');
         btn.hidden = true;
@@ -120,8 +148,8 @@
         map = new window.maplibregl.Map({
             container: box,
             style: STYLE,
-            center: [LOC.lng, LOC.lat],
-            zoom: reduceMotion ? LOC.zoom : LOC.zoom - 2.5,
+            bounds: ZONE.bounds,
+            fitBoundsOptions: { padding: 30 },
             attributionControl: { compact: true },
             cooperativeGestures: true,
             locale: fr ? {
@@ -142,8 +170,8 @@
         map.once('load', () => {
             root.classList.add('is-live');
             btn.removeAttribute('aria-busy');
-            if (!reduceMotion) map.flyTo({ center: [LOC.lng, LOC.lat], zoom: LOC.zoom, speed: 0.6, essential: false });
-            box.querySelector('canvas')?.setAttribute('aria-label', fr ? 'Carte de l’emplacement de DMTO à Panazol' : 'Map of DMTO’s location in Panazol');
+            showZone(map);
+            box.querySelector('canvas')?.setAttribute('aria-label', fr ? 'Carte de la zone d’intervention de DMTO' : 'Map of DMTO’s service area');
         });
         map.on('error', (e) => { if (!root.classList.contains('is-live') && e && e.error && /style|Failed to fetch/i.test(String(e.error.message))) showFail(); });
         window.addEventListener('resize', () => map && map.setPadding(padding()));

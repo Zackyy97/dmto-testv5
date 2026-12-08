@@ -36,7 +36,7 @@
 
     <link rel="preload" href="./assets/fonts/poppins-600.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preconnect" href="https://images.unsplash.com" />
-    <link rel="stylesheet" href="./css/style.css?v=5" />
+    <link rel="stylesheet" href="./css/style.css?v=9" />
     <!-- Données structurées (Google) : fiche entreprise locale -->
     <script type="application/ld+json">
         {
@@ -65,17 +65,22 @@
             }],
             "address": {
                 "@type": "PostalAddress",
-                "streetAddress": "2 rue Antoine de Saint-Exupéry, Espace Saint-Exupéry",
                 "postalCode": "87350",
                 "addressLocality": "Panazol",
                 "addressCountry": "FR"
             },
             "areaServed": [{
                 "@type": "AdministrativeArea",
-                "name": "Nouvelle-Aquitaine"
+                "name": "Corrèze"
             }, {
-                "@type": "Country",
-                "name": "France"
+                "@type": "AdministrativeArea",
+                "name": "Creuse"
+            }, {
+                "@type": "AdministrativeArea",
+                "name": "Dordogne (nord)"
+            }, {
+                "@type": "AdministrativeArea",
+                "name": "Haute-Vienne"
             }]
         }
     </script>
@@ -128,7 +133,7 @@
             <div class="wrap">
                 <div class="load">
                     <h1>Votre expert en fibre optique &amp; <em>réseaux télécoms</em></h1>
-                    <p>Bornes électriques, fibre optique et vidéosurveillance : DMTO vous accompagne dans vos projets.
+                    <p>Fibre optique, bornes électriques et vidéosurveillance&nbsp;: DMTO vous accompagne dans vos projets.
                     </p>
                     <div class="cta">
                         <a class="btn" href="devis.html">Demander un devis
@@ -139,7 +144,7 @@
                     </div>
                 </div>
                 <div class="visual">
-                    <img src="./assets/landing.jpg" alt="Technicien intervenant sur une baie d’équipements réseau" width="1100" height="1650" fetchpriority="high" decoding="async" onerror="this.remove()" /><span style="background-color:#8FD18A;" class="tag">Nouvelle-Aquitaine &amp; Sud de la France</span>
+                    <img src="./assets/landing2.jpg" alt="Technicien intervenant sur une baie d’équipements réseau" width="1100" height="1650" fetchpriority="high" decoding="async" onerror="this.remove()" /><span style="background-color:#8FD18A;" class="tag">Nouvelle-Aquitaine</span>
                 </div>
             </div>
         </section>
@@ -147,9 +152,17 @@
         <div class="wrap" style="position: relative">
             <div class="stats rv">
                 <div><b data-n="2020">2020</b><span>Année de création</span></div>
-                <div><b>3 métiers</b><span>Bornes, fibre, vidéo</span></div>
+                <div><b>3 métiers</b><span>Fibre optique, bornes électriques et vidéosurveillance</span></div>
                 <div><b>Panazol (87)</b><span>Près de Limoges</span></div>
-                <div><b>Nouvelle-Aquitaine</b><span>Zone d’intervention</span></div>
+                <div><b>Zone d’intervention</b><span>Nous intervenons dans les départements du <span style="font-weight: 800;  font-size: large;">19 , 23 , 24 , 87.</span></span>
+                </div>
+
+                <!-- <div class="stat-zone">
+                    <b class="depts" aria-label="Corrèze (19), Creuse (23), Dordogne (24), Haute-Vienne (87)">
+                        <abbr title="Corrèze">19</abbr><abbr title="Creuse">23</abbr><abbr title="Dordogne (nord)">24</abbr><abbr title="Haute-Vienne">87</abbr>
+                    </b>
+                    <span>Départements où nous intervenons</span>
+                </div> -->
             </div>
         </div>
 
@@ -160,23 +173,6 @@
                 <p class="sub">Des solutions complètes pour des infrastructures plus performantes et plus sécurisées.
                 </p>
                 <div class="grid3">
-                    <a class="card rv" href="services.html#bornes">
-                        <img class="ph img content-image" src="https://images.unsplash.com/photo-1593941707874-ef25b8b4a92b?auto=format&amp;fit=crop&amp;w=900&amp;q=70" alt="Borne de recharge pour véhicule électrique" loading="lazy" decoding="async" />
-                        <div class="ic">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                <path d="M13 2 4 14h7l-1 8 9-12h-7z" />
-                            </svg>
-                        </div>
-                        <div class="body">
-                            <h3>Borne électrique non communicante pour maison individuelle</h3>
-                            <p>Installation et maintenance de bornes de recharge pour véhicules électriques.</p>
-                            <div class="go">
-                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-                                    <path d="M5 12h14m-6-6 6 6-6 6" />
-                                </svg>
-                            </div>
-                        </div>
-                    </a>
                     <a class="card rv" href="services.html#fibre">
                         <img class="ph img content-image" src="https://images.unsplash.com/photo-1594915440248-1e419eba6611?auto=format&amp;fit=crop&amp;w=900&amp;q=70" alt="Installation de fibre optique" loading="lazy" decoding="async" />
                         <div class="ic">
@@ -189,7 +185,24 @@
                         </div>
                         <div class="body">
                             <h3>Fibre optique</h3>
-                            <p>Raccordement, déploiement et maintenance de réseaux fibre optique.</p>
+                            <p>Déploiement et maintenance de fibre optique très haut débit.</p>
+                            <div class="go">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                                    <path d="M5 12h14m-6-6 6 6-6 6" />
+                                </svg>
+                            </div>
+                        </div>
+                    </a>
+                    <a class="card rv" href="services.html#bornes">
+                        <img class="ph img content-image" src="https://images.unsplash.com/photo-1593941707874-ef25b8b4a92b?auto=format&amp;fit=crop&amp;w=900&amp;q=70" alt="Borne de recharge pour véhicule électrique" loading="lazy" decoding="async" />
+                        <div class="ic">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M13 2 4 14h7l-1 8 9-12h-7z" />
+                            </svg>
+                        </div>
+                        <div class="body">
+                            <h3>Bornes électriques non communicantes</h3>
+                            <p>Installation et maintenance de bornes de recharge pour véhicules électriques.</p>
                             <div class="go">
                                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
                                     <path d="M5 12h14m-6-6 6 6-6 6" />
@@ -226,19 +239,25 @@
                 <p class="sub">Des projets concrets, des infrastructures connectées.</p>
                 <div class="grid4">
                     <a class="card work rv" href="services.html#fibre">
-                        <img class="ph work-image" src="https://images.unsplash.com/photo-1683322499436-f4383dd59f5a?auto=format&amp;fit=crop&amp;w=900&amp;q=70" alt="Pose de prise optique et service après-vente" loading="lazy" decoding="async" />
+                        <img class="ph work-image" src="./assets/deploiement-ftto.jpeg" alt="Déploiement et dépannage de réseaux FTTH et FTTO" loading="lazy" decoding="async" />
+                        <div class="lab">
+                            Déploiement et dépannage FTTH/FTTO en entreprises et collectivités<span><svg width="16"
+                                    height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2.5">
+                                    <path d="M5 12h14m-6-6 6 6-6 6" />
+                                </svg></span></div>
+                        <!-- Liste numérotée affichée sous l’image dans la fenêtre qui s’ouvre au clic -->
+                        <ol class="work-details" hidden>
+                            <li><span style="font-weight: 500; font-size: 17px;">+ 5&nbsp;00 km</span> de câbles optiques déployés.</li>
+                            <li><span style="font-weight: 500; font-size: 17px;">+ 4&nbsp;000 </span>foyers rendus éligibles à la fibre optique.</li>
+                            <li><span style="font-weight: 500; font-size: 17px;">+ 1&nbsp;000 </span>expertises de lignes optiques interconnectées.</li>
+                        </ol>
+                    </a>
+                    <a class="card work rv" href="services.html#fibre">
+                        <img class="ph work-image" src="./assets/Actu-travaux-fibre-orange.jpg" alt="Pose de prise optique et service après-vente" loading="lazy" decoding="async" />
                         <div class="lab">
                             Pose de prise optique et SAV chez des particuliers et PRO<span><svg width="16" height="16"
                                     viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-                                    <path d="M5 12h14m-6-6 6 6-6 6" />
-                                </svg></span></div>
-                    </a>
-                    <a class="card work rv" href="services.html#fibre">
-                        <img class="ph work-image" src="https://images.unsplash.com/photo-1759542877886-39d81e8f2eee?auto=format&amp;fit=crop&amp;w=900&amp;q=70" alt="Déploiement et dépannage de réseaux FTTH et FTTO" loading="lazy" decoding="async" />
-                        <div class="lab">
-                            Déploiement ou dépannage FTTH/FTTO en entreprises et en collectivités<span><svg width="16"
-                                    height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                                    stroke-width="2.5">
                                     <path d="M5 12h14m-6-6 6 6-6 6" />
                                 </svg></span></div>
                     </a>
@@ -258,6 +277,14 @@
                                     <path d="M5 12h14m-6-6 6 6-6 6" />
                                 </svg></span></div>
                     </a>
+                </div>
+                <div class="experience-block rv">
+                    <!-- <h3>Notre expérience dans le Limousin</h3> -->
+                    <div class="stats experience" aria-label="Expérience de DMTO dans le Limousin">
+                        <div><b>Plus de 500 km</b><span>de câbles optiques déployés</span></div>
+                        <div><b>Plus de 4 000 foyers</b><span>rendus éligibles à la fibre optique</span></div>
+                        <div><b>Plus de 100 expertises</b><span>de lignes optiques interconnectées</span></div>
+                    </div>
                 </div>
             </div>
         </section>
@@ -331,14 +358,14 @@
             </div>
         </section>
 
-        <section id="apropos">
+        <section id="a">
             <div class="wrap about">
-                <img class="ph about-image rv" src="./assets/about.jpg" alt="Technicien au travail sur une installation électrique" loading="lazy" decoding="async" />
+                <img class="ph about-image rv" src="./assets/apropos.jpg" alt="Technicien au travail sur une installation électrique" loading="lazy" decoding="async" />
                 <div class="rv">
                     <span class="badge">Depuis 2020</span>
                     <h2>À propos de DMTO</h2>
                     <p class="sub">
-                        DMTO SARL, créée en 2020, est basée à 2 rue Antoine de Saint-Exupéry, Espace Saint-Exupéry, 87350 Panazol, Limoges.
+                        DMTO SARL, créée en 2020, est basée à Panazol dans le département de la Haute-Vienne (87).
                     </p>
                     <div class="story">
                         <p>
@@ -445,7 +472,7 @@
 
                 <h2 id="loc-title">Nous trouver</h2>
 
-                <p class="sub">Notre siège à Panazol, aux portes de Limoges.</p>
+                <p class="sub">Notre siège à Panazol (87) et notre zone d’intervention : Corrèze, Creuse, nord de la Dordogne et Haute-Vienne.</p>
 
 
 
@@ -453,55 +480,34 @@
 
                     <div class="loc__map">
 
-                        <!-- Aperçu : plan stylisé aux couleurs du site -->
+                        <!-- Aperçu : zone d’intervention (contours officiels des départements), dessinée sans aucune donnée externe -->
 
                         <div class="loc__preview" aria-hidden="true">
 
-                            <svg viewBox="0 0 1200 700" preserveAspectRatio="xMidYMid slice" focusable="false">
-
+                            <svg viewBox="0 0 1200 700" preserveAspectRatio="xMaxYMid slice" focusable="false">
                                 <rect width="1200" height="700" fill="#061f3b" />
-
-                                <g fill="#0a2d55">
-
-                                    <rect x="40" y="40" width="210" height="120" rx="10" />
-                                    <rect x="290" y="40" width="160" height="120" rx="10" />
-
-                                    <rect x="490" y="40" width="250" height="120" rx="10" />
-                                    <rect x="780" y="40" width="170" height="120" rx="10" />
-
-                                    <rect x="990" y="40" width="190" height="120" rx="10" />
-                                    <rect x="40" y="200" width="160" height="170" rx="10" />
-
-                                    <rect x="240" y="200" width="210" height="170" rx="10" />
-                                    <rect x="780" y="200" width="400" height="80" rx="10" />
-
-                                    <rect x="40" y="410" width="410" height="110" rx="10" />
-                                    <rect x="490" y="560" width="250" height="110" rx="10" />
-
-                                    <rect x="780" y="560" width="170" height="110" rx="10" />
-                                    <rect x="990" y="430" width="190" height="240" rx="10" />
-
+                                <g fill="none" stroke="#164a80" stroke-width="1" opacity=".5">
+                                    <path d="M0 175 H1200 M0 350 H1200 M0 525 H1200 M300 0 V700 M600 0 V700 M900 0 V700" />
                                 </g>
-
-                                <g fill="#0c3a4c">
-                                    <rect x="490" y="200" width="250" height="170" rx="14" />
-                                    <rect x="780" y="320" width="170" height="200" rx="14" />
+                                <path d="M714.5 376.3 L712.7 376.3 L707.6 374.0 L714.5 376.3Z M759.4 452.7 L756.8 460.0 L761.7 464.3 L765.2 463.7 L765.2 468.5 L758.0 472.5 L757.8 478.6 L765.1 478.0 L768.3 481.5 L767.1 484.1 L761.7 488.3 L767.9 492.6 L784.6 494.3 L789.5 496.9 L788.9 500.0 L784.8 502.5 L788.3 510.9 L787.2 512.9 L795.7 523.5 L788.9 526.9 L793.1 543.9 L789.1 551.3 L794.2 556.3 L794.2 559.8 L788.1 563.0 L787.6 566.3 L780.4 568.4 L780.9 575.8 L769.6 579.5 L769.0 584.3 L773.7 587.5 L772.5 593.7 L766.0 599.9 L760.6 601.9 L756.4 607.8 L746.6 608.9 L742.7 611.3 L743.9 619.2 L730.1 634.7 L729.8 630.1 L719.5 625.5 L715.3 619.7 L706.2 619.0 L697.7 625.2 L694.1 629.7 L688.6 628.8 L688.4 625.0 L684.8 622.2 L688.2 619.3 L689.4 613.0 L686.4 609.9 L686.5 605.9 L681.4 603.4 L678.2 608.0 L669.3 609.9 L657.3 609.7 L656.1 604.7 L651.9 602.6 L648.3 605.0 L642.6 605.4 L641.4 610.2 L637.2 612.7 L631.8 609.3 L626.9 612.2 L623.9 611.5 L619.5 615.7 L614.6 617.4 L606.0 613.6 L602.6 613.9 L604.4 606.1 L601.0 603.1 L602.0 598.2 L598.0 591.9 L589.4 582.9 L587.5 572.1 L591.1 572.7 L596.6 567.3 L590.2 561.8 L583.0 561.3 L583.6 564.5 L577.4 568.9 L575.1 573.5 L559.9 570.5 L549.4 572.5 L544.5 566.2 L537.3 565.9 L547.2 549.6 L541.8 541.6 L544.6 533.3 L548.2 530.0 L547.5 525.6 L554.1 510.7 L552.4 504.3 L548.4 499.4 L540.6 498.3 L534.1 502.6 L536.1 495.7 L534.7 493.4 L542.0 489.7 L538.1 485.6 L542.6 477.6 L547.3 475.9 L550.6 471.3 L554.5 473.0 L558.1 471.1 L564.1 476.1 L571.2 468.8 L572.4 464.5 L577.1 462.1 L580.1 455.3 L584.7 455.6 L588.6 451.5 L585.1 434.8 L590.1 420.9 L592.9 419.1 L595.3 412.4 L603.9 411.3 L600.0 412.6 L611.2 416.5 L614.7 422.6 L625.6 426.7 L623.4 430.5 L629.6 435.1 L637.7 434.5 L642.1 440.5 L639.1 444.7 L640.9 451.6 L636.3 453.7 L643.7 456.7 L642.5 463.3 L644.7 467.0 L649.9 466.6 L657.6 460.8 L654.7 458.7 L660.1 453.0 L673.1 450.2 L677.3 452.3 L684.1 447.3 L697.2 445.7 L699.7 450.0 L704.8 453.0 L704.2 456.1 L707.4 462.7 L702.8 465.0 L697.0 463.8 L697.2 472.8 L699.9 471.5 L704.6 478.9 L710.8 476.7 L712.9 479.8 L720.0 481.9 L720.9 479.2 L719.7 470.8 L716.3 461.5 L725.5 452.2 L732.1 455.3 L731.3 459.9 L733.8 461.8 L740.5 458.3 L743.2 453.5 L754.4 450.9 L758.8 452.3 L758.4 447.4 L759.4 452.7Z" fill="#0a2d55" stroke="#164a80" stroke-width="1.5" stroke-dasharray="6 6" />
+                                <g fill="#8fd18a" fill-opacity=".16" stroke="#8fd18a" stroke-width="2" stroke-linejoin="round">
+                                    <path d="M684.5 247.7 L687.7 234.9 L684.6 227.3 L681.0 223.7 L683.6 219.5 L690.2 219.3 L689.8 215.9 L692.6 211.0 L696.8 209.9 L699.4 204.6 L705.1 205.9 L711.4 204.9 L714.9 206.3 L720.8 198.6 L721.7 190.5 L725.7 185.5 L734.0 185.7 L738.7 189.0 L739.9 185.1 L744.6 179.0 L748.1 180.2 L752.9 179.3 L755.4 184.8 L762.7 181.5 L770.2 183.5 L773.6 178.8 L779.5 176.1 L784.3 182.5 L788.8 185.9 L794.9 199.9 L791.9 201.6 L787.9 211.4 L790.2 216.2 L786.2 216.8 L782.8 222.6 L789.9 232.2 L796.9 231.3 L799.2 238.6 L805.7 244.7 L803.4 247.9 L805.7 254.6 L812.3 257.5 L810.4 262.2 L813.4 267.9 L811.2 270.2 L811.6 277.5 L816.2 277.5 L818.2 281.6 L816.4 286.1 L810.5 288.7 L810.1 294.0 L813.1 297.7 L818.5 297.6 L818.7 294.3 L825.0 293.9 L829.4 302.1 L828.7 304.9 L822.8 304.2 L822.8 312.7 L835.8 318.3 L838.2 316.1 L842.6 317.0 L849.8 313.1 L862.5 324.7 L865.7 324.6 L871.7 327.7 L874.1 337.4 L870.7 344.0 L871.7 349.0 L874.9 352.7 L875.8 357.9 L871.6 357.8 L870.7 361.1 L862.2 361.0 L855.0 356.6 L853.4 362.7 L848.4 365.9 L840.8 368.0 L832.9 375.4 L832.6 378.6 L826.7 383.0 L821.3 383.2 L819.7 388.5 L814.8 390.2 L808.7 386.5 L805.9 389.8 L801.4 386.0 L796.9 389.2 L796.1 394.9 L789.3 395.5 L785.4 403.6 L782.2 404.6 L778.6 410.1 L771.5 406.9 L764.4 408.2 L763.4 414.1 L761.4 416.6 L753.7 411.9 L749.7 413.8 L745.8 408.7 L740.8 409.9 L738.0 405.7 L740.8 401.0 L746.3 396.3 L741.1 392.6 L736.3 391.3 L731.1 394.0 L730.0 391.1 L725.3 388.0 L723.2 384.1 L723.2 377.4 L721.0 374.9 L714.5 376.3 L707.6 374.0 L699.0 377.5 L694.9 372.1 L692.2 374.3 L689.3 381.9 L683.8 383.5 L682.4 378.4 L678.3 379.7 L673.3 372.8 L675.3 370.3 L677.5 360.4 L675.4 360.3 L671.6 354.6 L667.1 353.6 L664.6 355.5 L656.2 355.1 L651.9 348.6 L654.6 347.9 L655.9 342.1 L662.2 337.1 L666.8 336.4 L665.6 328.3 L667.1 325.7 L672.5 326.3 L676.9 330.2 L678.7 321.8 L681.4 318.9 L686.6 306.3 L684.1 302.3 L685.7 293.9 L692.2 297.4 L696.7 296.0 L703.3 288.6 L706.8 287.5 L703.9 274.2 L698.3 271.0 L693.6 272.2 L690.8 268.1 L684.9 264.8 L686.5 260.7 L685.1 257.3 L687.7 250.1 L684.5 247.7Z" />
+                                    <path d="M908.3 173.9 L927.4 169.1 L942.1 171.0 L942.7 179.6 L949.5 184.6 L945.9 187.6 L949.4 194.0 L955.0 194.9 L957.8 198.2 L961.5 193.8 L966.6 198.8 L966.7 205.2 L970.5 202.6 L977.1 206.1 L976.5 209.0 L979.1 214.5 L983.3 217.2 L985.5 229.9 L991.0 233.2 L992.0 240.8 L989.4 246.9 L989.7 256.0 L993.1 264.6 L998.5 268.4 L997.1 279.5 L1000.0 284.0 L992.8 287.2 L989.6 291.6 L985.4 302.2 L979.2 311.0 L975.4 308.9 L967.6 318.4 L963.2 317.7 L960.9 320.2 L967.8 328.6 L969.2 335.4 L979.1 342.8 L969.3 352.5 L964.8 349.9 L954.5 349.7 L952.4 356.7 L949.1 360.2 L946.4 358.7 L940.7 361.3 L940.3 354.4 L926.7 352.5 L928.2 347.6 L924.8 347.1 L920.9 343.3 L916.2 343.4 L912.6 346.0 L907.4 340.7 L898.9 338.4 L892.9 340.0 L890.6 346.9 L885.0 346.0 L882.4 349.4 L877.8 349.4 L874.9 352.7 L871.7 349.0 L870.7 344.0 L874.1 337.4 L871.7 327.7 L865.7 324.6 L862.5 324.7 L849.8 313.1 L842.6 317.0 L838.2 316.1 L835.8 318.3 L822.8 312.7 L822.8 304.2 L828.7 304.9 L829.4 302.1 L825.0 293.9 L818.7 294.3 L818.5 297.6 L813.1 297.7 L810.1 294.0 L810.5 288.7 L816.4 286.1 L818.2 281.6 L816.2 277.5 L811.6 277.5 L811.2 270.2 L813.4 267.9 L810.4 262.2 L812.3 257.5 L805.7 254.6 L803.4 247.9 L805.7 244.7 L799.2 238.6 L796.9 231.3 L789.9 232.2 L782.8 222.6 L786.2 216.8 L790.2 216.2 L787.9 211.4 L791.9 201.6 L794.9 199.9 L789.9 189.5 L793.4 185.3 L798.3 182.4 L808.7 169.5 L812.5 171.9 L812.9 177.8 L817.0 174.8 L824.9 174.8 L830.3 179.5 L837.1 171.6 L841.9 178.2 L844.8 178.8 L850.5 169.2 L848.3 163.6 L857.2 162.4 L860.9 168.6 L872.2 168.0 L876.7 165.2 L879.4 168.2 L888.8 166.2 L891.4 168.4 L905.7 171.2 L908.3 173.9Z" />
+                                    <path d="M874.9 352.7 L877.8 349.4 L882.4 349.4 L885.0 346.0 L890.6 346.9 L892.9 340.0 L898.9 338.4 L907.4 340.7 L912.6 346.0 L916.2 343.4 L920.9 343.3 L924.8 347.1 L928.2 347.6 L926.7 352.5 L940.3 354.4 L940.7 361.3 L946.4 358.7 L949.1 360.2 L952.4 356.7 L954.5 349.7 L964.8 349.9 L969.3 352.5 L979.1 342.8 L984.2 350.6 L985.2 356.0 L982.7 359.9 L984.9 363.0 L983.6 367.5 L977.6 367.5 L976.7 375.4 L974.2 378.8 L978.9 387.4 L983.4 389.2 L981.7 411.6 L978.3 423.2 L985.0 429.1 L984.6 431.7 L978.0 433.0 L971.1 432.0 L966.9 428.4 L962.7 427.7 L959.1 424.1 L955.0 427.4 L957.6 431.1 L956.8 438.3 L954.4 440.7 L954.3 446.0 L948.5 447.1 L943.2 456.3 L939.9 455.6 L938.1 460.4 L934.6 462.9 L928.6 471.0 L926.1 476.8 L929.2 488.4 L929.2 492.3 L924.6 495.0 L925.7 498.7 L922.8 507.9 L917.3 506.6 L909.4 514.3 L913.2 523.1 L917.4 526.9 L916.0 532.0 L909.1 532.1 L903.7 534.3 L900.6 532.5 L889.4 535.2 L882.2 539.7 L882.0 535.1 L876.5 533.8 L872.7 539.4 L863.0 542.1 L861.7 546.6 L855.2 545.4 L853.1 547.6 L849.4 543.2 L848.8 539.7 L841.9 536.6 L840.4 531.4 L834.9 527.3 L831.3 522.1 L826.9 519.9 L818.2 518.1 L813.9 521.2 L811.9 516.8 L801.9 520.6 L800.6 523.7 L795.7 523.5 L787.2 512.9 L788.3 510.9 L784.8 502.5 L788.9 500.0 L789.5 496.9 L784.6 494.3 L767.9 492.6 L761.7 488.3 L767.1 484.1 L768.3 481.5 L765.1 478.0 L757.8 478.6 L758.0 472.5 L765.2 468.5 L765.2 463.7 L761.7 464.3 L756.8 460.0 L759.4 452.7 L758.4 447.4 L764.8 445.8 L767.7 439.3 L772.4 437.6 L773.9 433.0 L768.9 429.1 L766.1 431.6 L762.6 428.2 L767.7 421.2 L761.4 416.6 L763.4 414.1 L764.4 408.2 L771.5 406.9 L778.6 410.1 L782.2 404.6 L785.4 403.6 L789.3 395.5 L796.1 394.9 L796.9 389.2 L801.4 386.0 L805.9 389.8 L808.7 386.5 L814.8 390.2 L819.7 388.5 L821.3 383.2 L826.7 383.0 L832.6 378.6 L832.9 375.4 L840.8 368.0 L848.4 365.9 L853.4 362.7 L855.0 356.6 L862.2 361.0 L870.7 361.1 L871.6 357.8 L875.8 357.9 L874.9 352.7Z" />
+                                    <path d="M656.2 355.1 L664.6 355.5 L667.1 353.6 L671.6 354.6 L675.4 360.3 L677.5 360.4 L675.3 370.3 L673.3 372.8 L678.3 379.7 L682.4 378.4 L683.8 383.5 L689.3 381.9 L692.2 374.3 L694.9 372.1 L699.0 377.5 L707.6 374.0 L712.7 376.3 L721.0 374.9 L723.2 377.4 L723.2 384.1 L725.3 388.0 L730.0 391.1 L731.1 394.0 L736.3 391.3 L741.1 392.6 L746.3 396.3 L740.8 401.0 L738.0 405.7 L740.8 409.9 L745.8 408.7 L749.7 413.8 L753.7 411.9 L767.7 421.2 L762.6 428.2 L766.1 431.6 L768.9 429.1 L773.9 433.0 L772.4 437.6 L767.7 439.3 L764.8 445.8 L758.4 447.4 L758.8 452.3 L754.4 450.9 L743.2 453.5 L740.5 458.3 L733.8 461.8 L731.3 459.9 L732.1 455.3 L725.5 452.2 L716.3 461.5 L719.7 470.8 L720.9 479.2 L720.0 481.9 L712.9 479.8 L710.8 476.7 L704.6 478.9 L699.9 471.5 L697.2 472.8 L697.0 463.8 L702.8 465.0 L707.4 462.7 L704.2 456.1 L704.8 453.0 L699.7 450.0 L697.2 445.7 L684.1 447.3 L677.3 452.3 L673.1 450.2 L660.1 453.0 L654.7 458.7 L657.6 460.8 L649.9 466.6 L644.7 467.0 L642.5 463.3 L643.7 456.7 L636.3 453.7 L640.9 451.6 L639.1 444.7 L642.1 440.5 L637.7 434.5 L629.6 435.1 L623.4 430.5 L625.6 426.7 L614.7 422.6 L611.2 416.5 L600.0 412.6 L617.3 402.0 L623.0 392.6 L628.4 391.4 L630.2 389.0 L629.2 384.2 L631.8 377.3 L629.0 373.2 L635.3 369.0 L639.8 369.2 L641.0 364.6 L646.4 359.7 L651.9 348.6 L656.2 355.1Z" stroke-dasharray="8 6" />
                                 </g>
-
-                                <path d="M-20 600 C 200 540 330 650 520 560 S 820 470 1220 520" fill="none"
-                                    stroke="#0b3b6e" stroke-width="44" stroke-linecap="round" />
-
-                                <g fill="none" stroke="#164a80" stroke-linecap="round">
-
-                                    <path d="M0 180 H1200 M0 390 H1200 M470 0 V700 M760 0 V700" stroke-width="16" />
-
-                                    <path d="M270 0 V700 M970 0 V700 M0 540 H460 M760 540 H1200" stroke-width="8" />
-
+                                <g font-family="Poppins, Arial, sans-serif" fill="#cfe3f5" text-anchor="middle" stroke="#061f3b" stroke-width="5" stroke-linejoin="round" paint-order="stroke">
+                                    <text x="728" y="365" font-size="19" font-weight="600">Haute-Vienne<tspan x="728" dy="22" font-size="15" font-weight="400" fill="#8fd18a">(87)</tspan></text>
+                                    <text x="901" y="260" font-size="19" font-weight="600">Creuse<tspan x="901" dy="22" font-size="15" font-weight="400" fill="#8fd18a">(23)</tspan></text>
+                                    <text x="860" y="443" font-size="19" font-weight="600">Corrèze<tspan x="860" dy="22" font-size="15" font-weight="400" fill="#8fd18a">(19)</tspan></text>
+                                    <text x="683" y="420" font-size="19" font-weight="600">Dordogne<tspan x="683" dy="22" font-size="15" font-weight="400" fill="#8fd18a">nord (24)</tspan></text>
                                 </g>
-
-                                <path d="M120 680 L270 540 L470 540 L470 390 L760 390 L760 300" fill="none"
-                                    stroke="#8fd18a" stroke-width="6" stroke-dasharray="14 12" stroke-linecap="round" />
-
+                                <g transform="translate(771.5 317.2)">
+                                    <circle r="22" fill="#8fd18a" opacity=".25" />
+                                    <circle r="9" fill="#8fd18a" stroke="#061f3b" stroke-width="3" />
+                                    <rect x="-86" y="-60" width="172" height="34" rx="17" fill="#fff" />
+                                    <text y="-37" text-anchor="middle" font-family="Poppins, Arial, sans-serif" font-size="16" font-weight="600" fill="#0b3b6e">DMTO · Panazol</text>
+                                </g>
                             </svg>
 
                         </div>
@@ -522,7 +528,7 @@
 
                         <!-- La carte interactive est chargée ici après activation. -->
 
-                        <div class="loc__gl" id="loc-gl" role="region" aria-label="Carte interactive de l’emplacement de DMTO" hidden></div>
+                        <div class="loc__gl" id="loc-gl" role="region" aria-label="Carte interactive de la zone d’intervention de DMTO" hidden></div>
 
                         <button class="loc__show" type="button" data-loc-show>
 
@@ -538,7 +544,7 @@
 
                             <span>Carte indisponible pour le moment.</span>
 
-                            <a href="https://www.google.com/maps/search/?api=1&amp;query=45.8339494%2C1.3095117" target="_blank" rel="noopener">Ouvrir dans Google Maps</a>
+                            <a href="https://www.google.com/maps/search/?api=1&amp;query=Panazol%2087350" target="_blank" rel="noopener">Ouvrir dans Google Maps</a>
 
                         </p>
 
@@ -554,7 +560,9 @@
 
                         <h3>DMTO</h3>
 
-                        <address>2 rue Antoine de Saint-Exupéry<br />Espace Saint-Exupéry<br />87350 Panazol</address>
+                        <address>Panazol, dans le département de la Haute-Vienne (87).</address>
+
+                        <p class="loc__zone"><b>Zone d’intervention</b><span>Corrèze (19), Creuse (23), nord de la Dordogne (24) et Haute-Vienne (87).</span></p>
 
                         <p class="loc__hours">
 
@@ -566,13 +574,13 @@
 
                         <div class="loc__actions">
 
-                            <a class="btn" href="https://www.google.com/maps/dir/?api=1&amp;destination=45.8339494%2C1.3095117&amp;travelmode=driving" target="_blank" rel="noopener">Itinéraire</a>
+                            <a class="btn" href="https://www.google.com/maps/dir/?api=1&amp;destination=Panazol%2087350&amp;travelmode=driving" target="_blank" rel="noopener">Itinéraire</a>
 
                             <a class="btn ghost" href="tel:+33674772487">Appeler</a>
 
                         </div>
 
-                        <p class="loc__note">La carte interactive se charge seulement si vous cliquez (OpenStreetMap).
+                        <p class="loc__note">La carte interactive se charge seulement si vous cliquez (OpenStreetMap). Le nord de la Dordogne y est indiqué à titre indicatif.
                         </p>
 
                     </div>
@@ -615,10 +623,10 @@
                 </div>
                 <div class="fld">
                     <label for="service">Service concerné</label><select id="service" name="service">
+                        <option value="SAV / FTTH">SAV / FTTH</option>
                         <option value="Bornes électriques">Bornes électriques</option>
-                        <option value="Fibre optique">Fibre optique</option>
                         <option value="Vidéosurveillance">Vidéosurveillance</option>
-                        <option value="Autre">Autre</option>
+                        <option value="Partenariat / Services et sous-traitance">Partenariat / Services et sous-traitance</option>
                     </select>
                 </div>
                 <div class="fld">
@@ -643,7 +651,7 @@
                 <div>
                     <a class="logo" href="/"><img class="logo-mark" src="./assets/icons/logo-mark.svg" width="28" height="38" alt="" />DMTO</a>
                     <p>
-                        2 rue Antoine de Saint-Exupéry, Espace Saint-Exupéry<br />87350 Panazol – Limoges<br />SIREN 884 189 945 · TVA FR87884189945
+                        Panazol, dans le département de la Haute-Vienne (87).<br />SIREN 884 189 945 · TVA FR87884189945
                     </p>
                 </div>
                 <div>
@@ -664,10 +672,10 @@
             <path
                 d="M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2zm5.2 14c-.2.6-1.300 1.200-1.800 1.200-.5.1-1 .2-3.300-.7-2.800-1.200-4.600-4-4.700-4.200-.1-.2-1.100-1.500-1.100-2.800s.7-2 .9-2.300c.3-.3.600-.3.800-.3h.5c.2 0 .4 0 .6.500l.8 2c.1.200.1.400 0 .5l-.4.600c-.1.200-.3.300-.1.600.2.300.8 1.300 1.700 2.100 1.100 1 2.100 1.300 2.400 1.500.3.100.5.100.6-.1l.9-1.100c.2-.3.400-.2.600-.1l1.900.9c.3.100.5.200.5.400.1.100.1.700-.1 1.300z" />
         </svg></a>
-    <script src="./js/main.js?v=5"></script>
-    <script src="./js/fiber.js?v=5"></script>
-    <script src="./js/i18n.js?v=5"></script>
-    <script src="./js/map.js?v=5"></script>
+    <script src="./js/main.js?v=9"></script>
+    <script src="./js/fiber.js?v=9"></script>
+    <script src="./js/i18n.js?v=9"></script>
+    <script src="./js/map.js?v=9"></script>
 </body>
 
 </html>

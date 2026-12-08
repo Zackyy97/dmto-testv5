@@ -353,6 +353,54 @@ header.nav.scrolled {
     color: var(--mut);
 }
 
+/* Zone d’intervention : numéros de départements en pastilles (accueil) */
+.stats .depts {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 4px;
+}
+
+.stats .depts abbr {
+    text-decoration: none;
+    cursor: help;
+    min-width: 2.3em;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: #e8f3fb;
+    color: var(--navy);
+    font-size: clamp(1rem, 1.6vw, 1.2rem);
+    line-height: 1.4;
+    transition: background 0.25s, color 0.25s;
+}
+
+.stats .depts abbr:hover {
+    background: var(--blue);
+    color: #fff;
+}
+
+@media (max-width: 560px) {
+    .stats .depts {
+        gap: 4px;
+    }
+    .stats .depts abbr {
+        min-width: 0;
+        padding: 2px 6px;
+        font-size: 0.95rem;
+    }
+}
+
+@media (max-width: 400px) {
+    .stats .depts {
+        gap: 3px;
+    }
+    .stats .depts abbr {
+        padding: 1px 5px;
+        font-size: 0.85rem;
+    }
+}
+
 section {
     padding: 90px 0;
 }
@@ -933,6 +981,44 @@ footer .legal {
     padding: 16px 20px;
     font-weight: 600;
     color: var(--navy);
+}
+
+/* Liste numérotée sous la légende de la fenêtre (Nos réalisations) */
+.lbx {
+    max-height: calc(100vh - 40px);
+    overflow-y: auto;
+}
+
+.lbx .work-details {
+    margin: -4px 20px 20px;
+    padding: 0;
+    list-style: none;
+    counter-reset: wd;
+    display: grid;
+    gap: 10px;
+}
+
+.lbx .work-details li {
+    counter-increment: wd;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: var(--txt);
+    line-height: 1.4;
+}
+
+.lbx .work-details li::before {
+    content: counter(wd);
+    flex: none;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: var(--blue);
+    color: #fff;
+    font-weight: 700;
+    font-size: 0.85rem;
+    display: grid;
+    place-items: center;
 }
 
 .lbc {
@@ -3898,4 +3984,60 @@ span.flatpickr-weekday {
         padding: 10px 6px;
         font-size: 0.84rem;
     }
+}
+/* Chiffres « Notre expérience dans le Limousin » (section Nos réalisations) */
+.experience-block {
+    margin-top: 48px;
+}
+.experience-block h3 {
+    text-align: center;
+    margin: 0 0 18px;
+}
+.stats.experience {
+    margin: 0 auto;
+    max-width: 980px;
+    grid-template-columns: repeat(3, 1fr);
+}
+@media (max-width: 760px) {
+    .stats.experience {
+        grid-template-columns: 1fr;
+        gap: 14px;
+    }
+    .stats.experience div {
+        border: 0;
+        border-bottom: 1px solid #e6edf5;
+        padding-bottom: 12px;
+    }
+    .stats.experience div:last-child {
+        border: 0;
+        padding-bottom: 0;
+    }
+}
+
+/* Carte : le repère DMTO de l’aperçu est dessiné dans l’image ; le repère HTML ne sert qu’à la carte interactive */
+.loc__map > .loc__pin {
+    display: none;
+}
+.loc__zone {
+    margin: 0;
+    display: grid;
+    gap: 0.15rem;
+    font-size: 0.9rem;
+    color: var(--mut);
+}
+.loc__zone b {
+    color: var(--navy);
+    font-size: 0.82rem;
+}
+.loc-zone-label {
+    font: 600 13px/1.2 Poppins, Arial, sans-serif;
+    color: #cfe3f5;
+    text-shadow: 0 0 3px #061f3b, 0 0 6px #061f3b, 0 0 10px #061f3b;
+    white-space: nowrap;
+    pointer-events: none;
+}
+.loc-zone-label.is-short {
+    font-size: 14px;
+    font-weight: 700;
+    color: #8fd18a;
 }

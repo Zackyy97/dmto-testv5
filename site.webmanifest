@@ -2,7 +2,7 @@
     "name": "DMTO – Fibre optique, bornes de recharge, vidéosurveillance",
     "short_name": "DMTO",
     "lang": "fr",
-    "start_url": "/",
+    "start_url": "./",
     "display": "standalone",
     "theme_color": "#0b3b6e",
     "background_color": "#ffffff",

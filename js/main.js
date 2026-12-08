@@ -1208,6 +1208,13 @@ $$('.work').forEach((card) =>
         caption.textContent = $('.lab', card).firstChild.textContent;
         box.prepend(picture);
         box.append(caption);
+        // Liste numérotée sous la légende (ex. 1re image : chiffres clés)
+        const details = $('.work-details', card);
+        if (details) {
+            const list = details.cloneNode(true);
+            list.hidden = false;
+            box.append(list);
+        }
 
         const close = () => {
             overlay.classList.remove('on');
