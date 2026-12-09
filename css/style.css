@@ -4041,3 +4041,305 @@ span.flatpickr-weekday {
     font-weight: 700;
     color: #8fd18a;
 }
+
+
+/* =====================================================================
+   DIAPORAMA « Nos réalisations » (fenêtre ouverte au clic sur une carte)
+   ===================================================================== */
+.lbx.lbx--show {
+    width: min(1120px, 100%);
+    overflow: hidden;
+}
+
+.ss {
+    display: grid;
+    grid-template-columns: 1fr;
+}
+
+.ss__stage {
+    position: relative;
+    height: min(52vh, 380px);
+    background: #071c34;
+    overflow: hidden;
+    touch-action: pan-y;
+    user-select: none;
+}
+
+.ss__slide {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    transition: opacity 0.7s var(--ease);
+}
+
+.ss__slide.is-on {
+    opacity: 1;
+}
+
+/* fond flou de la même photo : les photos en hauteur ne sont pas coupées */
+.ss__bg {
+    position: absolute;
+    inset: -30px;
+    background: center / cover no-repeat;
+    filter: blur(22px) brightness(0.55);
+    transform: scale(1.1);
+}
+
+.ss__slide img {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    transform: scale(1.06);
+    transition: transform 3.6s ease-out;
+}
+
+.ss__slide.is-on img {
+    transform: scale(1);
+}
+
+.ss__nav {
+    position: absolute;
+    top: 50%;
+    z-index: 2;
+    width: 42px;
+    height: 42px;
+    margin-top: -21px;
+    display: grid;
+    place-items: center;
+    border: 0;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.9);
+    color: var(--navy);
+    cursor: pointer;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.2);
+    transition: transform 0.25s var(--ease), background 0.25s, opacity 0.25s;
+}
+
+.ss__nav--prev { left: 12px; }
+.ss__nav--next { right: 12px; }
+
+.ss__nav:hover {
+    background: #fff;
+    transform: scale(1.08);
+}
+
+.ss__bottom {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 22px 14px 12px;
+    background: linear-gradient(to top, rgba(7, 28, 52, 0.75), transparent);
+    color: #fff;
+}
+
+.ss__pause {
+    flex: none;
+    width: 30px;
+    height: 30px;
+    display: grid;
+    place-items: center;
+    border: 0;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.18);
+    color: #fff;
+    cursor: pointer;
+    transition: background 0.25s;
+}
+
+.ss__pause:hover {
+    background: rgba(255, 255, 255, 0.32);
+}
+
+/* barres de progression : une par photo, la barre en cours se remplit en 3 s */
+.ss__bars {
+    flex: 1;
+    display: flex;
+    gap: 5px;
+}
+
+.ss__bars span {
+    flex: 1;
+    height: 4px;
+    border-radius: 4px;
+    background: rgba(255, 255, 255, 0.3);
+    overflow: hidden;
+}
+
+.ss__bars i {
+    display: block;
+    height: 100%;
+    background: #fff;
+    transform: scaleX(0);
+    transform-origin: left;
+}
+
+.ss__count {
+    flex: none;
+    font-size: 0.82rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.04em;
+}
+
+.ss__info {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding: 18px 20px 20px;
+}
+
+/* tous les textes dans la même case : la hauteur ne saute pas d'une photo à l'autre */
+.ss__texts {
+    display: grid;
+}
+
+.ss__txt {
+    grid-area: 1 / 1;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(8px);
+    transition: opacity 0.45s var(--ease), transform 0.45s var(--ease), visibility 0s 0.45s;
+}
+
+.ss__txt.is-on {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    transition: opacity 0.45s 0.15s var(--ease), transform 0.45s 0.15s var(--ease), visibility 0s;
+}
+
+.ss__txt h3 {
+    margin: 0 0 8px;
+    font-size: 1.08rem;
+    line-height: 1.35;
+    color: var(--navy);
+    padding-right: 34px;
+}
+
+.ss__txt p {
+    margin: 0;
+    padding: 0;
+    font-weight: 400;
+    color: var(--mut);
+    line-height: 1.55;
+}
+
+.lbx .ss__txt .work-details {
+    margin: 12px 0 0;
+}
+
+.ss__thumbs {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    scrollbar-width: none;
+}
+
+.ss__thumbs::-webkit-scrollbar {
+    display: none;
+}
+
+.ss__thumb {
+    flex: none;
+    width: 58px;
+    height: 42px;
+    padding: 0;
+    border: 2px solid transparent;
+    border-radius: 8px;
+    overflow: hidden;
+    background: #e6edf5;
+    cursor: pointer;
+    opacity: 0.55;
+    transition: opacity 0.25s, border-color 0.25s, transform 0.25s var(--ease);
+}
+
+.ss__thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.ss__thumb:hover {
+    opacity: 0.9;
+}
+
+.ss__thumb.is-on {
+    opacity: 1;
+    border-color: var(--blue);
+    transform: translateY(-2px);
+}
+
+/* sur téléphone : la croix de fermeture reste lisible sur la photo */
+.lbx--show .lbc {
+    background: rgba(255, 255, 255, 0.92);
+}
+
+/* Ordinateur : grande photo à gauche, texte + miniatures à droite */
+@media (min-width: 900px) {
+    .ss {
+        grid-template-columns: minmax(0, 1.65fr) minmax(300px, 1fr);
+    }
+
+    .ss__stage {
+        height: min(72vh, 560px);
+    }
+
+    .ss__info {
+        justify-content: space-between;
+        gap: 24px;
+        padding: 56px 30px 28px;
+    }
+
+    .ss__txt h3 {
+        font-size: 1.35rem;
+        padding-right: 0;
+    }
+
+    .ss__txt p {
+        font-size: 1.02rem;
+    }
+
+    .ss__thumbs {
+        flex-wrap: wrap;
+        overflow: visible;
+    }
+
+    .ss__thumb {
+        width: 72px;
+        height: 52px;
+    }
+
+    .ss__nav {
+        opacity: 0;
+    }
+
+    .ss__stage:hover .ss__nav,
+    .ss__nav:focus-visible {
+        opacity: 1;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .ss__slide,
+    .ss__slide img,
+    .ss__txt,
+    .ss__txt.is-on {
+        transition: none;
+    }
+
+    .ss__slide img {
+        transform: none;
+    }
+}
+
+.ss__txt .wd-line > span {
+    font-weight: 700 !important;
+    color: var(--navy);
+}

@@ -1202,27 +1202,36 @@ $$('.work').forEach((card) =>
         overlay.setAttribute('aria-modal', 'true');
         overlay.innerHTML = `<div class="lbx"><button class="lbc" aria-label="${T('Fermer')}">×</button></div>`;
         const box = $('.lbx', overlay);
-        const picture = $('.ph', card).cloneNode(true);
-        picture.style.height = 'min(60vh, 420px)';
-        const caption = document.createElement('p');
-        caption.textContent = $('.lab', card).firstChild.textContent;
-        box.prepend(picture);
-        box.append(caption);
-        // Liste numérotée sous la légende (ex. 1re image : chiffres clés)
-        const details = $('.work-details', card);
-        if (details) {
-            const list = details.cloneNode(true);
-            list.hidden = false;
-            box.append(list);
+        // Carte avec plusieurs photos (.work-slides) → diaporama ; sinon une seule image
+        const show = $('.work-slides', card) ? buildSlideshow(card, box) : null;
+        if (!show) {
+            const picture = $('.ph', card).cloneNode(true);
+            picture.style.height = 'min(60vh, 420px)';
+            const caption = document.createElement('p');
+            caption.textContent = $('.lab', card).firstChild.textContent;
+            box.prepend(picture);
+            box.append(caption);
+            // Liste numérotée sous la légende (ex. 1re image : chiffres clés)
+            const details = $('.work-details', card);
+            if (details) {
+                const list = details.cloneNode(true);
+                list.hidden = false;
+                box.append(list);
+            }
         }
 
         const close = () => {
             overlay.classList.remove('on');
             setTimeout(() => overlay.remove(), 300);
             removeEventListener('keydown', onKey);
+            if (show) show.destroy();
             card.focus();
         };
-        const onKey = (ev) => ev.key === 'Escape' && close();
+        const onKey = (ev) => {
+            if (ev.key === 'Escape') close();
+            else if (show && ev.key === 'ArrowRight') show.next();
+            else if (show && ev.key === 'ArrowLeft') show.prev();
+        };
         overlay.addEventListener(
             'click',
             (ev) => (ev.target === overlay || ev.target.classList.contains('lbc')) && close(),
@@ -1233,6 +1242,173 @@ $$('.work').forEach((card) =>
         $('.lbc', overlay).focus();
     }),
 );
+
+/* =====================================================================
+   Diaporama « Nos réalisations » : les photos défilent seules toutes les 3 s
+   (bouton pause, flèches, miniatures, glisser du doigt sur téléphone)
+   ===================================================================== */
+const SLIDE_MS = 3000; // durée d'affichage de chaque photo
+
+function buildSlideshow(card, box) {
+    const ICO = {
+        prev: '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>',
+        next: '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>',
+        pause: '<svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>',
+        play: '<svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5Z"/></svg>',
+    };
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    // Contenu : 1re diapo = titre + liste de la carte, les suivantes = <figure>
+    const items = $$('.work-slides figure', card).map((fig, i) => {
+        const text = document.createElement('div');
+        text.className = 'ss__txt';
+        const h = document.createElement('h3');
+        if (i === 0) {
+            h.textContent = $('.lab', card).firstChild.textContent.trim();
+            text.append(h);
+            const details = $('.work-details', card);
+            if (details) {
+                const list = details.cloneNode(true);
+                list.hidden = false;
+                // chiffre + texte dans un seul bloc : « + 500 km de câbles… » se lit d'un trait
+                $$('li', list).forEach((li) => {
+                    const line = document.createElement('span');
+                    line.className = 'wd-line';
+                    line.append(...li.childNodes);
+                    li.append(line);
+                });
+                text.append(list);
+            }
+        } else {
+            h.textContent = $('figcaption', fig).textContent.trim();
+            const p = document.createElement('p');
+            p.textContent = ($('p', fig) || { textContent: '' }).textContent.trim();
+            text.append(h, p);
+        }
+        return { src: fig.dataset.src, alt: T(fig.dataset.alt || ''), text };
+    });
+    const n = items.length;
+
+    box.classList.add('lbx--show');
+    box.insertAdjacentHTML(
+        'beforeend',
+        `<div class="ss">
+            <div class="ss__stage">
+                <div class="ss__slides"></div>
+                <button class="ss__nav ss__nav--prev" type="button" aria-label="${T('Photo précédente')}">${ICO.prev}</button>
+                <button class="ss__nav ss__nav--next" type="button" aria-label="${T('Photo suivante')}">${ICO.next}</button>
+                <div class="ss__bottom">
+                    <button class="ss__pause" type="button" aria-label="${T('Mettre en pause')}">${ICO.pause}</button>
+                    <div class="ss__bars"></div>
+                    <span class="ss__count"></span>
+                </div>
+            </div>
+            <div class="ss__info">
+                <div class="ss__texts" aria-live="polite"></div>
+                <div class="ss__thumbs"></div>
+            </div>
+        </div>`,
+    );
+    const stage = $('.ss__stage', box),
+        slidesBox = $('.ss__slides', box),
+        bars = $('.ss__bars', box),
+        count = $('.ss__count', box),
+        texts = $('.ss__texts', box),
+        thumbs = $('.ss__thumbs', box),
+        pauseBtn = $('.ss__pause', box);
+
+    const slides = items.map((it, i) => {
+        const sl = document.createElement('div');
+        sl.className = 'ss__slide';
+        sl.innerHTML = `<div class="ss__bg"></div><img alt="" decoding="async" />`;
+        $('img', sl).alt = it.alt;
+        slidesBox.append(sl);
+        texts.append(it.text);
+        bars.insertAdjacentHTML('beforeend', '<span><i></i></span>');
+        const th = document.createElement('button');
+        th.type = 'button';
+        th.className = 'ss__thumb';
+        th.setAttribute('aria-label', `${T('Voir la photo')} ${i + 1} / ${n}`);
+        th.innerHTML = `<img src="${it.src}" alt="" loading="lazy" decoding="async" />`;
+        th.addEventListener('click', () => go(i));
+        thumbs.append(th);
+        return sl;
+    });
+    const fills = $$('.ss__bars i', box);
+
+    // chargement : la photo affichée + la suivante
+    const load = (i) => {
+        const sl = slides[(i + n) % n],
+            it = items[(i + n) % n],
+            img = $('img', sl);
+        if (!img.getAttribute('src')) {
+            img.src = it.src;
+            $('.ss__bg', sl).style.backgroundImage = `url("${it.src}")`;
+        }
+    };
+
+    let cur = -1,
+        elapsed = 0,
+        last = 0,
+        raf = 0,
+        userPaused = false;
+    const paused = () => userPaused || document.hidden;
+
+    function go(i) {
+        i = (i + n) % n;
+        load(i);
+        load(i + 1);
+        slides.forEach((sl, k) => sl.classList.toggle('is-on', k === i));
+        $$('.ss__txt', texts).forEach((t, k) => t.classList.toggle('is-on', k === i));
+        $$('.ss__thumb', thumbs).forEach((t, k) => t.classList.toggle('is-on', k === i));
+        fills.forEach((f, k) => (f.style.transform = `scaleX(${k < i ? 1 : 0})`));
+        count.textContent = `${i + 1} / ${n}`;
+        cur = i;
+        elapsed = 0;
+    }
+    const tick = (t) => {
+        const dt = last ? t - last : 0;
+        last = t;
+        if (!paused()) {
+            elapsed += dt;
+            fills[cur].style.transform = `scaleX(${Math.min(elapsed / SLIDE_MS, 1)})`;
+            if (elapsed >= SLIDE_MS) go(cur + 1);
+        }
+        raf = requestAnimationFrame(tick);
+    };
+    const setPause = (on) => {
+        userPaused = on;
+        pauseBtn.innerHTML = on ? ICO.play : ICO.pause;
+        pauseBtn.setAttribute('aria-label', T(on ? 'Reprendre le défilement' : 'Mettre en pause'));
+        box.classList.toggle('is-paused', on);
+    };
+
+    $('.ss__nav--prev', box).addEventListener('click', () => go(cur - 1));
+    $('.ss__nav--next', box).addEventListener('click', () => go(cur + 1));
+    pauseBtn.addEventListener('click', () => setPause(!userPaused));
+    // glisser du doigt sur téléphone
+    let x0 = null;
+    stage.addEventListener('pointerdown', (e) => {
+        if (e.pointerType !== 'mouse') x0 = e.clientX;
+    });
+    stage.addEventListener('pointerup', (e) => {
+        if (x0 === null) return;
+        const dx = e.clientX - x0;
+        x0 = null;
+        if (Math.abs(dx) > 40) go(cur + (dx < 0 ? 1 : -1));
+    });
+    stage.addEventListener('pointercancel', () => (x0 = null));
+
+    if (reduce) box.classList.add('ss--still');
+    go(0);
+    raf = requestAnimationFrame(tick);
+
+    return {
+        next: () => go(cur + 1),
+        prev: () => go(cur - 1),
+        destroy: () => cancelAnimationFrame(raf),
+    };
+}
 
 /* =====================================================================
    Clic sur l’e-mail ou le téléphone = copié + petit message « Copié ! » en bas
