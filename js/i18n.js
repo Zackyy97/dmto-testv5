@@ -217,7 +217,7 @@
         'Fibre optique, bornes électriques et vidéosurveillance : DMTO vous accompagne dans vos projets.': 'Fiber optics, EV charging stations and video surveillance: DMTO supports you in your projects.',
         'Fibre optique, bornes électriques et vidéosurveillance': 'Fiber optics, EV charging stations and video surveillance',
         'Nous intervenons dans les départements de la Corrèze (19), de la Creuse (23), du nord de la Dordogne (24) et de la Haute-Vienne (87).': 'We work in the Corrèze (19), Creuse (23), northern Dordogne (24) and Haute-Vienne (87) departments.',
-        'Déploiement et maintenance de fibre optique très haut débit.': 'Deployment and maintenance of very high-speed fiber optic networks.',
+        'Déploiement et maintenance de réseaux FTTx.': 'Deployment and maintenance of FTTx networks.',
         'Bornes électriques non communicantes': 'Non-connected EV charging stations',
         'Déploiement et dépannage FTTH/FTTO en entreprises et collectivités': 'FTTH/FTTO deployment and repair for businesses and local authorities',
         'Tirage de câble optique': 'Optical cable pulling',

@@ -4415,3 +4415,49 @@ span.flatpickr-weekday {
     width: 100%;
     height: 100%;
 }
+
+/* =====================================================================
+   Hiérarchie des titres : titre > sous-titre > liste (avant : même taille)
+   ===================================================================== */
+/* Page Services : le sous-titre sous « Fibre optique » passe au-dessus de la liste */
+.svc .sub {
+    font-size: clamp(1.1rem, 1rem + 0.5vw, 1.25rem);
+    line-height: 1.5;
+    margin: 12px 0 22px;
+}
+
+.svc li {
+    font-size: 0.98rem;
+    line-height: 1.55;
+}
+
+.svc li::before {
+    top: 5px;
+    width: 14px;
+    height: 14px;
+}
+
+/* Fenêtre d’une réalisation : le nom de la réalisation devient un vrai titre */
+.lbx > p {
+    padding: 20px 20px 6px;
+    font-size: clamp(1.25rem, 1.05rem + 1vw, 1.6rem);
+    font-weight: 700;
+    line-height: 1.3;
+    letter-spacing: -0.3px;
+}
+
+.lbx .work-text .work-text__lead {
+    font-size: 1.05rem;
+    margin-top: 8px;
+}
+
+/* Diaporama : titre de chaque photo un peu plus grand sur téléphone */
+.ss__txt h3 {
+    font-size: 1.22rem;
+}
+
+@media (min-width: 900px) {
+    .ss__txt h3 {
+        font-size: 1.5rem;
+    }
+}
