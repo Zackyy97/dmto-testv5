@@ -1218,6 +1218,13 @@ $$('.work').forEach((card) =>
                 list.hidden = false;
                 box.append(list);
             }
+            // Texte de présentation sous la légende (ex. carte Audits FTTH)
+            const more = $('.work-text', card);
+            if (more) {
+                const txt = more.cloneNode(true);
+                txt.hidden = false;
+                box.append(txt);
+            }
         }
 
         const close = () => {
@@ -1281,9 +1288,13 @@ function buildSlideshow(card, box) {
             }
         } else {
             h.textContent = $('figcaption', fig).textContent.trim();
-            const p = document.createElement('p');
-            p.textContent = ($('p', fig) || { textContent: '' }).textContent.trim();
-            text.append(h, p);
+            text.append(h);
+            const desc = $('p', fig);
+            if (desc) {
+                const p = document.createElement('p');
+                p.textContent = desc.textContent.trim();
+                text.append(p);
+            }
         }
         return { src: fig.dataset.src, alt: T(fig.dataset.alt || ''), text };
     });

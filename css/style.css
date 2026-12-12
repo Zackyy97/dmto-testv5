@@ -4343,3 +4343,28 @@ span.flatpickr-weekday {
     font-weight: 700 !important;
     color: var(--navy);
 }
+
+/* Texte de présentation dans la fenêtre d'une réalisation (ex. Audits FTTH) */
+.lbx .work-text {
+    padding: 0 20px 22px;
+}
+
+.lbx .work-text p {
+    margin: 0 0 10px;
+    padding: 0;
+    font-weight: 400;
+    color: var(--mut);
+    line-height: 1.6;
+}
+
+.lbx .work-text .work-text__lead {
+    font-weight: 700;
+    font-size: 1.05rem;
+    color: var(--navy);
+}
+
+.lbx .work-text .work-text__end {
+    margin: 4px 0 0;
+    font-weight: 700;
+    color: var(--blue);
+}
