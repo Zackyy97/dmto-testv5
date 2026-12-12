@@ -4368,3 +4368,18 @@ span.flatpickr-weekday {
     font-weight: 700;
     color: var(--blue);
 }
+
+/* Photo avec un titre intégré en haut (ex. « Pose d’une prise optique ») :
+   le recadrage part du haut pour garder le titre et la prise visibles, quelle que soit la largeur de l’écran */
+.work-image--top.ph {
+    object-position: 50% 0%;
+}
+
+/* Dans la fenêtre agrandie : la photo s’affiche en entier, à ses proportions, sur tous les écrans */
+.lbx .work-image--top.ph {
+    height: auto !important;
+    max-height: 70vh;
+    aspect-ratio: 3 / 2;
+    object-fit: contain;
+    background: #eef0f2;
+}

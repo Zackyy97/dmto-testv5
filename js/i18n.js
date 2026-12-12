@@ -82,6 +82,7 @@
         'Nous étudions votre besoin et votre site.': 'We study your need and your site.',
         'Vous recevez une proposition claire et détaillée.': 'You receive a clear, detailed proposal.',
         'Nos équipes réalisent l’intervention.': 'Our teams carry out the work.',
+        'Nos équipes réalisent l’intervention dans les règles de l’art et le respect des normes en vigueur.': 'Our teams carry out the work to professional best practice and in line with current standards.',
         'Maintenance et assistance après la mise en service.': 'Maintenance and assistance after commissioning.',
         'Questions fréquentes': 'Frequently asked questions',
         'Dans quelle zone intervenez-vous ?': 'Which area do you cover?',
