@@ -4437,15 +4437,6 @@ span.flatpickr-weekday {
     height: 14px;
 }
 
-/* Fenêtre d’une réalisation : le nom de la réalisation devient un vrai titre */
-.lbx > p {
-    padding: 20px 20px 6px;
-    font-size: clamp(1.25rem, 1.05rem + 1vw, 1.6rem);
-    font-weight: 700;
-    line-height: 1.3;
-    letter-spacing: -0.3px;
-}
-
 .lbx .work-text .work-text__lead {
     font-size: 1.05rem;
     margin-top: 8px;
@@ -4473,4 +4464,192 @@ span.flatpickr-weekday {
 .lbx .work-text .work-text__btn {
     display: inline-flex;
     margin-top: 16px;
+}
+
+
+/* =====================================================================
+   FENÊTRE D’UNE RÉALISATION : mise en page soignée
+   téléphone : photo en haut, texte dessous · ordinateur : photo à gauche, texte à droite
+   ===================================================================== */
+.lbx.lbx--text {
+    width: min(1040px, 100%);
+}
+
+.lbx-body {
+    position: relative;
+    padding: 26px 22px 24px;
+}
+
+/* petite barre bleu ciel (même signature que les titres du site) */
+.lbx-body::before {
+    content: '';
+    display: block;
+    width: 0;
+    height: 4px;
+    margin-bottom: 16px;
+    border-radius: 4px;
+    background: linear-gradient(90deg, var(--sky), var(--blue));
+    transition: width 0.8s 0.25s var(--ease);
+}
+
+.lb.on .lbx-body::before {
+    width: 56px;
+}
+
+.lbx .lbx-body p {
+    padding: 0;
+}
+
+.lbx .lbx-body .lbx-title {
+    margin: 0 0 16px;
+    font-size: clamp(1.3rem, 1.05rem + 1.1vw, 1.75rem);
+    font-weight: 700;
+    line-height: 1.25;
+    letter-spacing: -0.4px;
+    color: var(--navy);
+}
+
+.lbx .lbx-body .work-text {
+    padding: 0;
+}
+
+/* la question d’accroche dans un encadré bleu très clair */
+.lbx .lbx-body .work-text .work-text__lead {
+    margin: 0 0 16px;
+    padding: 14px 16px;
+    border-left: 4px solid var(--sky);
+    border-radius: 0 12px 12px 0;
+    background: linear-gradient(135deg, #eaf5fc, #f5fafe);
+    font-size: 1.02rem;
+    font-weight: 600;
+    line-height: 1.5;
+    color: var(--navy);
+}
+
+.lbx .lbx-body .work-text p {
+    margin: 0 0 12px;
+    font-size: 0.98rem;
+    line-height: 1.7;
+    color: var(--mut);
+}
+
+/* la phrase de conclusion, précédée d’une coche */
+.lbx .lbx-body .work-text .work-text__end {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin: 6px 0 0;
+    font-weight: 700;
+    line-height: 1.5;
+    color: var(--blue);
+}
+
+.lbx .lbx-body .work-text .work-text__end::before {
+    content: '';
+    flex: none;
+    width: 22px;
+    height: 22px;
+    margin-top: 1px;
+    border-radius: 50%;
+    background: var(--sky) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 12.5 4 4 8-9'/%3E%3C/svg%3E") center / 14px no-repeat;
+}
+
+/* bouton : pleine largeur sur téléphone, flèche qui glisse au survol */
+.lbx .lbx-body .work-text__btn {
+    display: flex;
+    width: 100%;
+    margin-top: 22px;
+    padding: 14px 22px;
+    gap: 10px;
+    text-align: center;
+    box-shadow: 0 12px 24px -12px rgba(11, 114, 185, 0.6);
+}
+
+.lbx .lbx-body .work-text__btn svg {
+    flex: none;
+    transition: transform 0.3s var(--ease);
+}
+
+.lbx .lbx-body .work-text__btn:hover svg {
+    transform: translateX(4px);
+}
+
+/* le texte apparaît en douceur, élément par élément */
+.lbx-body .lbx-title,
+.lbx-body .work-text > * {
+    opacity: 0;
+    transform: translateY(10px);
+    transition: opacity 0.5s var(--ease), transform 0.5s var(--ease);
+}
+
+.lb.on .lbx-body .lbx-title,
+.lb.on .lbx-body .work-text > * {
+    opacity: 1;
+    transform: none;
+}
+
+.lb.on .lbx-body .lbx-title { transition-delay: 0.15s; }
+.lb.on .lbx-body .work-text > :nth-child(1) { transition-delay: 0.25s; }
+.lb.on .lbx-body .work-text > :nth-child(2) { transition-delay: 0.32s; }
+.lb.on .lbx-body .work-text > :nth-child(3) { transition-delay: 0.39s; }
+.lb.on .lbx-body .work-text > :nth-child(4) { transition-delay: 0.46s; }
+.lb.on .lbx-body .work-text > :nth-child(5) { transition-delay: 0.53s; }
+
+/* Ordinateur : photo à gauche (pleine hauteur), texte à droite */
+@media (min-width: 900px) {
+    .lbx.lbx--text {
+        display: grid;
+        grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+        align-items: stretch;
+        max-height: min(86vh, 640px);
+        overflow: hidden;
+    }
+
+    .lbx.lbx--text > .ph {
+        height: 100% !important;
+        min-height: 460px;
+        max-height: none;
+        aspect-ratio: auto;
+    }
+
+    /* photo horizontale avec titre intégré : centrée, prolongée par ses propres couleurs (pas de bande vide) */
+    .lbx.lbx--text > .work-image--top.ph {
+        object-fit: contain;
+        object-position: center;
+        background: linear-gradient(#e2e1e4 50%, #cfcdd0 50%);
+    }
+
+    .lbx.lbx--text .lbx-body {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        padding: 44px 40px 40px;
+        overflow-y: auto;
+    }
+
+    .lbx .lbx-body .work-text__btn {
+        display: inline-flex;
+        width: auto;
+        align-self: flex-start;
+    }
+
+    .lbx .lbx-body .work-text {
+        display: flex;
+        flex-direction: column;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .lbx-body::before,
+    .lbx-body .lbx-title,
+    .lbx-body .work-text > * {
+        transition: none;
+    }
+}
+
+/* Téléphone : photo moins haute pour que le titre et la question soient visibles tout de suite */
+@media (max-width: 899px) {
+    .lbx.lbx--text > .ph:not(.work-image--top) {
+        height: min(34vh, 260px) !important;
+    }
 }

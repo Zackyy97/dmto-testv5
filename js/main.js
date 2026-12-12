@@ -1211,16 +1211,19 @@ $$('.work').forEach((card) =>
         if (!show) {
             const picture = $('.ph', card).cloneNode(true);
             picture.style.height = 'min(60vh, 420px)';
+            // texte à droite de la photo (ordinateur) ou dessous (téléphone)
+            const body = document.createElement('div');
+            body.className = 'lbx-body';
             const caption = document.createElement('p');
-            caption.textContent = $('.lab', card).firstChild.textContent;
-            box.prepend(picture);
-            box.append(caption);
+            caption.className = 'lbx-title';
+            caption.textContent = $('.lab', card).firstChild.textContent.trim();
+            body.append(caption);
             // Liste numérotée sous la légende (ex. 1re image : chiffres clés)
             const details = $('.work-details', card);
             if (details) {
                 const list = details.cloneNode(true);
                 list.hidden = false;
-                box.append(list);
+                body.append(list);
             }
             // Texte de présentation sous la légende (ex. carte Audits FTTH)
             const more = $('.work-text', card);
@@ -1232,11 +1235,15 @@ $$('.work').forEach((card) =>
                     const a = document.createElement('a');
                     a.className = 'btn work-text__btn';
                     a.href = m.dataset.href;
-                    a.textContent = m.textContent;
+                    a.innerHTML = '<span></span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>';
+                    a.firstChild.textContent = m.textContent;
                     m.replaceWith(a);
                 });
-                box.append(txt);
+                body.append(txt);
+                box.classList.add('lbx--text');
             }
+            box.prepend(picture);
+            box.append(body);
         }
 
         const close = () => {
