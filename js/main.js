@@ -1210,7 +1210,7 @@ $$('.work').forEach((card) =>
         const show = $('.work-slides', card) ? buildSlideshow(card, box) : null;
         if (!show) {
             const picture = $('.ph', card).cloneNode(true);
-            picture.style.height = 'min(60vh, 420px)';
+            picture.style.height = 'min(60svh, 420px)';
             // texte à droite de la photo (ordinateur) ou dessous (téléphone)
             const body = document.createElement('div');
             body.className = 'lbx-body';
