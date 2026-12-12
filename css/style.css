@@ -4461,3 +4461,16 @@ span.flatpickr-weekday {
         font-size: 1.5rem;
     }
 }
+
+/* Mots mis en avant dans un sous-titre (ex. « réseaux FTTx ») */
+.sub strong,
+.card p strong {
+    color: var(--navy);
+    font-weight: 700;
+}
+
+/* Bouton d’action en bas du texte d’une réalisation */
+.lbx .work-text .work-text__btn {
+    display: inline-flex;
+    margin-top: 16px;
+}

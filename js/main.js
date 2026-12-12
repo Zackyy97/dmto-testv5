@@ -1227,6 +1227,14 @@ $$('.work').forEach((card) =>
             if (more) {
                 const txt = more.cloneNode(true);
                 txt.hidden = false;
+                // bouton d’action (dans la carte, un lien ne peut pas en contenir un autre : on le crée ici)
+                $$('.work-text__cta', txt).forEach((m) => {
+                    const a = document.createElement('a');
+                    a.className = 'btn work-text__btn';
+                    a.href = m.dataset.href;
+                    a.textContent = m.textContent;
+                    m.replaceWith(a);
+                });
                 box.append(txt);
             }
         }
