@@ -195,11 +195,11 @@ const setDateTimeMin = (input) => {
 $$('input[type="datetime-local"]').forEach(setDateTimeMin);
 
 const MESSAGES = {
-    validation: 'Merci de vérifier les champs en rouge.',
-    file_size: 'Les fichiers dépassent la taille autorisée ({mb} Mo au total).',
-    server: 'L’envoi a échoué. Réessayez, ou écrivez-nous directement par e-mail.',
-    network: 'Connexion impossible. Vérifiez votre connexion Internet puis réessayez.',
-    upload: 'Les fichiers n’ont pas pu être envoyés. Réessayez, ou retirez-les et envoyez-les-nous par e-mail.',
+    validation: 'Presque fini ! Vérifiez simplement les champs en rouge.',
+    file_size: 'Vos fichiers sont un peu lourds ({mb} Mo maximum au total). Retirez-en un ou compressez-le, puis réessayez.',
+    server: 'Votre message n’a pas pu partir, ce n’est pas de votre faute. Réessayez dans un instant, ou appelez-nous au 06 74 77 24 87.',
+    network: 'Pas de connexion Internet pour le moment. Vos informations sont conservées : réessayez dès que le réseau revient.',
+    upload: 'Vos fichiers n’ont pas pu être transférés. Réessayez, ou retirez-les : vous pourrez nous les envoyer par e-mail.',
 };
 
 /* =====================================================================
@@ -536,7 +536,8 @@ function initUpload(form, onState) {
 /* =====================================================================
    Champs : icônes, validation en temps réel, messages sous chaque champ
    ===================================================================== */
-const REQUIRED = 'Ce champ est obligatoire.';
+const REQUIRED = 'Merci de remplir ce champ.';
+const REQUIRED_BOX = 'Cochez cette case pour que nous puissions vous répondre.';
 const FIELD_ICON = {
     nom: 'user',
     societe: 'building',
@@ -570,7 +571,7 @@ const emailProblem = (v) => {
 const ruleFor = (el) => {
     const req = el.required;
     const empty = (v) => (req ? REQUIRED : '');
-    if (el.type === 'checkbox') return { check: () => (el.checked ? '' : REQUIRED) };
+    if (el.type === 'checkbox') return { check: () => (el.checked ? '' : REQUIRED_BOX) };
     if (el.name === 'nom')
         return {
             sanitize: (v) => v.replace(/[^\p{L}\p{M}\s'’-]/gu, ''),
@@ -594,7 +595,7 @@ const ruleFor = (el) => {
             check: (v) => {
                 const digits = v.replace(/\D/g, '').length;
                 if (!v.trim()) return empty(v);
-                if (digits < 9) return 'Numéro incomplet.';
+                if (digits < 9) return 'Numéro incomplet : il manque des chiffres.';
                 if (digits > 15) return 'Numéro trop long.';
                 return '';
             },
@@ -1143,6 +1144,9 @@ $$('form.f').forEach((form) => {
         if (dateRdv && dateRdv.value) data.set('date_rdv', formaterDateFrance(dateRdv.value));
         const picked = up ? up.files() : [];
         data.delete('attachment');
+        // Objet de l’e-mail reçu : on ajoute le nom et le service (ex. « … – Marie Dupont · Fibre optique »)
+        const who = [data.get('nom'), data.get('service') || data.get('poste') || data.get('domaine')].map((v) => String(v || '').trim()).filter(Boolean);
+        if (who.length) data.set('subject', `${data.get('subject')} – ${who.join(' · ')}`);
         if (TEST_MODE) data.set('subject', '[TEST] ' + data.get('subject'));
         sending = true;
         refresh();
