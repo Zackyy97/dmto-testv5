@@ -1614,6 +1614,13 @@ footer a:hover {
     margin-top: 6px;
 }
 
+/* Deux profils recherchés : deux colonnes sur ordinateur */
+@media (min-width: 981px) {
+    .grid3.jobs {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
 .jobs small {
     display: block;
     color: var(--blue);
@@ -4467,7 +4474,8 @@ span.flatpickr-weekday {
 
 /* Mots mis en avant dans un sous-titre (ex. « réseaux FTTx ») */
 .sub strong,
-.card p strong {
+.card p strong,
+.story strong {
     color: var(--navy);
     font-weight: 700;
 }
