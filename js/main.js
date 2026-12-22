@@ -102,11 +102,21 @@ if ($('#services')) {
 // and the Web3Forms e-mail contains a private link to each file.
 // Paste your Apps Script "Web app" URL here (see Code.gs). Leave it empty to hide the upload boxes.
 const DRIVE_UPLOAD_URL = 'https://script.google.com/macros/s/AKfycbzq2Qwjaqr76S82Z87bl91oZmkCvsJeuVmBxG1KMo-ZyeXrLZTxMlF9_zBtYi2JdRFJ/exec';
+// Direct sending (Cloudflare Pages + Resend): ONE e-mail with every file attached.
+// The page asks /api/contact (functions/api/contact.js) whether it is set up.
+// If it is not (site still on Vercel, or keys not entered yet), the forms keep
+// using the old way below: files -> Google Drive, text + links -> Web3Forms.
+// See DEPLOIEMENT.md.
+const RESEND_ENDPOINT = '/api/contact';
+const resendReady = fetch(RESEND_ENDPOINT, { headers: { Accept: 'application/json' }, cache: 'no-store' })
+    .then((r) => (r.ok ? r.json() : {}))
+    .then((j) => Boolean(j && j.ready === true))
+    .catch(() => false);
 // Test mode: open the page with ?test (e.g. https://dmto.com/?test#contact)
 // and the e-mail subject starts with [TEST].
 const TEST_MODE = new URLSearchParams(location.search).has('test');
 
-const post = (url, data, onProgress) =>
+const post = (url, data, onProgress, label = 'Web3Forms') =>
     new Promise((resolve) => {
         const xhr = new XMLHttpRequest();
         xhr.open('POST', url);
@@ -119,11 +129,11 @@ const post = (url, data, onProgress) =>
                 res = JSON.parse(xhr.responseText);
             } catch (_) {}
             const ok = xhr.status === 200 && res.success !== false;
-            const detail = `Web3Forms ${xhr.status} : ${String(res.message || xhr.responseText || '').replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 160)}`;
+            const detail = `${label} ${xhr.status} : ${String(res.message || xhr.responseText || '').replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 160)}`;
             if (!ok) console.warn(detail);
-            resolve(ok ? { ok: true } : { ok: false, error: xhr.status === 413 ? 'file_size' : 'server', detail });
+            resolve(ok ? { ok: true } : { ok: false, error: xhr.status === 413 ? 'file_size' : xhr.status === 415 ? 'upload' : 'server', detail });
         };
-        xhr.onerror = xhr.ontimeout = () => resolve({ ok: false, error: 'network', detail: 'Web3Forms : no response (network/CORS)' });
+        xhr.onerror = xhr.ontimeout = () => resolve({ ok: false, error: 'network', detail: `${label} : no response (network/CORS)` });
         xhr.send(data);
     });
 
@@ -262,7 +272,7 @@ const fmtMo = (bytes) => {
 function initUpload(form, onState) {
     const box = $('[data-up]', form);
     if (!box) return null;
-    if (!DRIVE_UPLOAD_URL) {
+    if (!DRIVE_UPLOAD_URL && !RESEND_ENDPOINT) {
         box.remove();
         return null;
     }
@@ -1158,16 +1168,20 @@ $$('form.f').forEach((form) => {
             sendtext.classList.add('on');
         }
 
-        // 1) files -> Google Drive, 2) text + file links -> Web3Forms (free plan)
         let result = { ok: true };
-        if (picked.length) {
+        if (await resendReady) {
+            // Cloudflare + Resend: text and files leave together, one e-mail with attachments
+            picked.forEach((f) => data.append('attachment', f, f.name));
+            result = await post(RESEND_ENDPOINT, data, picked.length ? setProgress : null, 'Resend');
+        } else if (picked.length) {
+            // Old way: 1) files -> Google Drive, 2) text + file links -> Web3Forms (free plan)
             result = await uploadToDrive(picked, { form: form.dataset.form, nom: data.get('nom') || '' }, setProgress);
             if (result.ok) {
                 data.set('pieces_jointes', result.files.map((f) => `${f.name} : ${f.url}`).join('\n'));
                 if (result.folder) data.set('dossier_drive', result.folder);
             }
         }
-        if (result.ok) result = await post(form.getAttribute('action'), data, null);
+        if (result.ok && !(await resendReady)) result = await post(form.getAttribute('action'), data, null);
 
         button.classList.remove('loading');
         button.removeAttribute('aria-busy');
