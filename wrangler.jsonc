@@ -1,0 +1,20 @@
+// Cloudflare Workers configuration for the DMTO site.
+// The site is static (HTML/CSS/JS) and served as "assets".
+// worker.js only handles /api/contact (forms sent via Resend, with attachments).
+{
+    "$schema": "node_modules/wrangler/config-schema.json",
+    // Must match the project name in Cloudflare
+    "name": "dmto-testv5",
+    "main": "worker.js",
+    "compatibility_date": "2025-12-01",
+    "assets": {
+        "directory": "./",
+        "binding": "ASSETS",
+        "not_found_handling": "404-page",
+        // keep addresses as /devis.html (no redirect to /devis)
+        "html_handling": "none"
+    },
+    // Keeps MAIL_TO / MAIL_FROM entered in the Cloudflare dashboard on every deploy
+    "keep_vars": true,
+    "observability": { "enabled": true }
+}
