@@ -19,28 +19,18 @@
  * Voir DEPLOIEMENT.md pour la mise en place pas à pas.
  */
 
+import { buildEmail, kindOf } from './email-template.js';
+
 // Limites (les mêmes que dans les formulaires du site)
 const MAX_FILES = 5;
 const MAX_TOTAL_MB = 10;
 const ALLOWED_EXT = ['pdf', 'jpg', 'jpeg', 'png', 'webp', 'doc', 'docx'];
 
 // Champs techniques du formulaire : jamais recopiés dans l'e-mail
-const HIDDEN_FIELDS = new Set(['access_key', 'subject', 'from_name', 'botcheck', 'attachment', 'redirect', 'pieces_jointes', 'dossier_drive']);
+const HIDDEN_FIELDS = new Set(['access_key', 'subject', 'from_name', 'botcheck', 'attachment', 'redirect', 'pieces_jointes', 'dossier_drive', 'formulaire']);
 
-// Noms lisibles des champs, dans l'ordre d'affichage
-const LABELS = {
-    nom: 'Nom',
-    profil: 'Profil',
-    societe: 'Société',
-    email: 'E-mail',
-    telephone: 'Téléphone',
-    service: 'Service concerné',
-    domaine: 'Domaine',
-    date_rdv: 'Date de rendez-vous souhaitée',
-    besoin: 'Besoin',
-    message: 'Message',
-    consent: 'Consentement',
-};
+// Champs que le modèle d'e-mail place lui-même (contact, détails, message)
+const KNOWN_FIELDS = ['nom', 'profil', 'societe', 'email', 'telephone', 'service', 'domaine', 'date_rdv', 'besoin', 'message', 'consent'];
 
 const json = (body, status = 200) =>
     new Response(JSON.stringify(body), {
@@ -127,46 +117,30 @@ export async function onRequestPost({ request, env }) {
         attachments.push({ filename: safeName(f.name, i), content: toBase64(await f.arrayBuffer()) });
     }
 
-    // ---- Contenu de l'e-mail
-    const rows = [];
-    const seen = new Set();
-    const add = (key, value) => {
-        const v = String(value || '').trim();
-        if (!v) return;
-        rows.push([LABELS[key] || key, v]);
-    };
-    for (const key of Object.keys(LABELS)) {
-        seen.add(key);
-        add(key, form.getAll(key).join(', '));
-    }
+    // ---- Contenu de l'e-mail (mise en forme : email-template.js)
+    const fields = {};
+    for (const key of KNOWN_FIELDS) fields[key] = form.getAll(key).filter((v) => typeof v === 'string').join(', ').trim();
+    const extra = [];
     for (const key of new Set(form.keys())) {
-        if (seen.has(key) || HIDDEN_FIELDS.has(key)) continue;
-        add(key, form.getAll(key).filter((v) => typeof v === 'string').join(', '));
+        if (KNOWN_FIELDS.includes(key) || HIDDEN_FIELDS.has(key)) continue;
+        const v = form.getAll(key).filter((x) => typeof x === 'string').join(', ').trim();
+        if (v) extra.push([key, v]);
     }
 
-    const subject = oneLine(form.get('subject'), 200) || `[Site DMTO] Nouveau message – ${nom}`;
-    const fileList = files.map((f, i) => `${attachments[i].filename} (${Math.max(f.size / 1048576, 0.01).toFixed(2).replace('.', ',')} Mo)`);
+    let subject = oneLine(form.get('subject'), 200).replace(/\[Site DMTO\]\s*/g, '');
+    const test = /^\[TEST\]/.test(subject);
+    const kind = kindOf(oneLine(form.get('formulaire'), 30), subject);
+    if (!subject.replace(/^\[TEST\]\s*/, '')) subject = `${test ? '[TEST] ' : ''}Nouveau message – ${nom}`;
 
-    const html = `<!doctype html><html><body style="margin:0;padding:24px;background:#f3f6fb;font-family:Arial,Helvetica,sans-serif;color:#0b2545">
-<table role="presentation" width="100%" style="max-width:640px;margin:0 auto;background:#fff;border-radius:12px;border:1px solid #dde5f0">
-<tr><td style="padding:20px 24px;border-bottom:1px solid #dde5f0"><strong style="font-size:18px">${escapeHtml(subject)}</strong></td></tr>
-<tr><td style="padding:8px 24px 16px"><table role="presentation" width="100%" style="border-collapse:collapse;font-size:15px;line-height:1.5">
-${rows
-    .map(
-        ([k, v]) =>
-            `<tr><td width="170" style="width:170px;padding:10px 12px 10px 0;vertical-align:top;color:#5b6b82;border-bottom:1px solid #eef2f7">${escapeHtml(k)}</td><td style="padding:10px 0;border-bottom:1px solid #eef2f7">${escapeHtml(v).replace(/\n/g, '<br>')}</td></tr>`,
-    )
-    .join('\n')}
-</table></td></tr>
-${
-    fileList.length
-        ? `<tr><td style="padding:0 24px 20px;font-size:14px;color:#5b6b82">📎 ${fileList.length > 1 ? `${fileList.length} pièces jointes` : '1 pièce jointe'} : ${fileList.map(escapeHtml).join(', ')}</td></tr>`
-        : ''
-}
-<tr><td style="padding:14px 24px;background:#f8fafd;border-top:1px solid #dde5f0;border-radius:0 0 12px 12px;font-size:13px;color:#5b6b82">Pour répondre à ${escapeHtml(nom)}, cliquez simplement sur « Répondre ».</td></tr>
-</table></body></html>`;
-
-    const text = [subject, '', ...rows.map(([k, v]) => `${k} : ${v}`), ...(fileList.length ? ['', `Pièces jointes : ${fileList.join(', ')}`] : [])].join('\n');
+    const { html, text } = buildEmail({
+        fields,
+        extra,
+        files: files.map((f, i) => ({ name: attachments[i].filename, size: f.size })),
+        kind,
+        subject,
+        test,
+        receivedAt: new Date(),
+    });
 
     // ---- Envoi via Resend
     let res;

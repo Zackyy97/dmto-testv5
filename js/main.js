@@ -1086,6 +1086,7 @@ $$('form.f').forEach((form) => {
         const data = new FormData(form);
         const dateRdv = $('input[name="date_rdv"]', form);
         if (dateRdv && dateRdv.value) data.set('date_rdv', formaterDateFrance(dateRdv.value));
+        data.set('formulaire', form.dataset.form || '');
         const picked = up ? up.files() : [];
         data.delete('attachment');
         // Objet de l’e-mail reçu : on ajoute le nom et le service (ex. « … – Marie Dupont · Fibre optique »)
