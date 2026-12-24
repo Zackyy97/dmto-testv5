@@ -98,25 +98,14 @@ if ($('#services')) {
     $$('main section[id]').forEach((s) => spy.observe(s));
 }
 
-// Attachments (free): files are saved in your Google Drive by a small Google Apps Script,
-// and the Web3Forms e-mail contains a private link to each file.
-// Paste your Apps Script "Web app" URL here (see Code.gs). Leave it empty to hide the upload boxes.
-const DRIVE_UPLOAD_URL = 'https://script.google.com/macros/s/AKfycbzq2Qwjaqr76S82Z87bl91oZmkCvsJeuVmBxG1KMo-ZyeXrLZTxMlF9_zBtYi2JdRFJ/exec';
-// Direct sending (Cloudflare Pages + Resend): ONE e-mail with every file attached.
-// The page asks /api/contact (functions/api/contact.js) whether it is set up.
-// If it is not (site still on Vercel, or keys not entered yet), the forms keep
-// using the old way below: files -> Google Drive, text + links -> Web3Forms.
-// See DEPLOIEMENT.md.
+// Forms are sent by Cloudflare (worker.js -> functions/api/contact.js -> Resend):
+// ONE e-mail with every file attached, to the address set in MAIL_TO. See DEPLOIEMENT.md.
 const RESEND_ENDPOINT = '/api/contact';
-const resendReady = fetch(RESEND_ENDPOINT, { headers: { Accept: 'application/json' }, cache: 'no-store' })
-    .then((r) => (r.ok ? r.json() : {}))
-    .then((j) => Boolean(j && j.ready === true))
-    .catch(() => false);
 // Test mode: open the page with ?test (e.g. https://dmto.com/?test#contact)
 // and the e-mail subject starts with [TEST].
 const TEST_MODE = new URLSearchParams(location.search).has('test');
 
-const post = (url, data, onProgress, label = 'Web3Forms') =>
+const post = (url, data, onProgress, label = 'Envoi') =>
     new Promise((resolve) => {
         const xhr = new XMLHttpRequest();
         xhr.open('POST', url);
@@ -136,57 +125,6 @@ const post = (url, data, onProgress, label = 'Web3Forms') =>
         xhr.onerror = xhr.ontimeout = () => resolve({ ok: false, error: 'network', detail: `${label} : no response (network/CORS)` });
         xhr.send(data);
     });
-
-const toBase64 = (file) =>
-    new Promise((resolve, reject) => {
-        const r = new FileReader();
-        r.onload = () => resolve(String(r.result).split(',')[1]);
-        r.onerror = reject;
-        r.readAsDataURL(file);
-    });
-
-// Sends the files to Google Drive (Apps Script).
-// Plain fetch with a text body and NO upload-progress listener: this is a "simple" request,
-// so the browser never sends a CORS preflight (Apps Script cannot answer preflights).
-const uploadToDrive = async(files, meta, onProgress) => {
-    const step = (p) => onProgress && onProgress(p);
-    let body;
-    try {
-        step(0.05);
-        const encoded = [];
-        for (const [i, f] of files.entries()) {
-            encoded.push({ name: f.name, type: f.type, data: await toBase64(f) });
-            step(0.05 + (0.35 * (i + 1)) / files.length);
-        }
-        body = JSON.stringify({...meta, files: encoded });
-    } catch (_) {
-        return { ok: false, error: 'upload', detail: 'Drive : could not read the file in the browser' };
-    }
-    // slow fake progress while Google receives the files (real progress would need the listener)
-    let p = 0.4;
-    const timer = setInterval(() => step((p += (0.95 - p) * 0.08)), 400);
-    try {
-        const ctrl = new AbortController();
-        const kill = setTimeout(() => ctrl.abort(), 180000);
-        const r = await fetch(DRIVE_UPLOAD_URL, { method: 'POST', body, redirect: 'follow', signal: ctrl.signal });
-        clearTimeout(kill);
-        const text = await r.text();
-        let res = {};
-        try {
-            res = JSON.parse(text);
-        } catch (_) {}
-        if (res.success) return { ok: true, files: res.files || [], folder: res.folder };
-        const detail = `Drive ${r.status} : ${String(res.message || text || '').replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 160)}`;
-        console.warn(detail);
-        return { ok: false, error: 'upload', detail };
-    } catch (e) {
-        const detail = 'Drive : no response (' + (e && e.message) + ') — open the /exec link in a private window to check it';
-        console.warn(detail);
-        return { ok: false, error: 'network', detail };
-    } finally {
-        clearInterval(timer);
-    }
-};
 
 ['dragover', 'drop'].forEach((type) =>
     addEventListener(type, (e) => {
@@ -272,10 +210,6 @@ const fmtMo = (bytes) => {
 function initUpload(form, onState) {
     const box = $('[data-up]', form);
     if (!box) return null;
-    if (!DRIVE_UPLOAD_URL && !RESEND_ENDPOINT) {
-        box.remove();
-        return null;
-    }
     const input = $('.up-input', box);
     const drop = $('.drop', box);
     const list = $('.files', box);
@@ -1168,20 +1102,9 @@ $$('form.f').forEach((form) => {
             sendtext.classList.add('on');
         }
 
-        let result = { ok: true };
-        if (await resendReady) {
-            // Cloudflare + Resend: text and files leave together, one e-mail with attachments
-            picked.forEach((f) => data.append('attachment', f, f.name));
-            result = await post(RESEND_ENDPOINT, data, picked.length ? setProgress : null, 'Resend');
-        } else if (picked.length) {
-            // Old way: 1) files -> Google Drive, 2) text + file links -> Web3Forms (free plan)
-            result = await uploadToDrive(picked, { form: form.dataset.form, nom: data.get('nom') || '' }, setProgress);
-            if (result.ok) {
-                data.set('pieces_jointes', result.files.map((f) => `${f.name} : ${f.url}`).join('\n'));
-                if (result.folder) data.set('dossier_drive', result.folder);
-            }
-        }
-        if (result.ok && !(await resendReady)) result = await post(form.getAttribute('action'), data, null);
+        // text and files leave together: one e-mail with the attachments
+        picked.forEach((f) => data.append('attachment', f, f.name));
+        const result = await post(RESEND_ENDPOINT, data, picked.length ? setProgress : null, 'Envoi');
 
         button.classList.remove('loading');
         button.removeAttribute('aria-busy');

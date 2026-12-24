@@ -92,10 +92,8 @@
                     <p class="sub">Choisissez un service, décrivez votre besoin ou proposez un rendez-vous.</p>
                 </div>
                 <div class="devis">
-                    <form class="f rv" action="https://api.web3forms.com/submit" method="post" enctype="multipart/form-data" data-form="devis" novalidate>
-                        <input type="hidden" name="access_key" value="8b762afa-5e8f-4f3e-84ff-778907733b36" />
+                    <form class="f rv" action="/api/contact" method="post" enctype="multipart/form-data" data-form="devis" novalidate>
                         <input type="hidden" name="subject" value="[Site DMTO] Nouvelle demande de devis" />
-                        <input type="hidden" name="from_name" value="Site DMTO" />
                         <div class="hp" aria-hidden="true">
                             <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" />
                         </div>
