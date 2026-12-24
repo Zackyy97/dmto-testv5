@@ -13,3 +13,4 @@ README.md
 *.md
 .dev.vars*
 .env*
+.gitignore

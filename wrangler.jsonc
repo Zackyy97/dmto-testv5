@@ -12,7 +12,9 @@
         "binding": "ASSETS",
         "not_found_handling": "404-page",
         // keep addresses as /devis.html (no redirect to /devis)
-        "html_handling": "none"
+        "html_handling": "none",
+        // the Worker answers these first: "/" -> index.html, /api/* -> form sending
+        "run_worker_first": ["/", "/api/*"]
     },
     // Keeps MAIL_TO / MAIL_FROM entered in the Cloudflare dashboard on every deploy
     "keep_vars": true,
