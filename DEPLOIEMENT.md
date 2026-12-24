@@ -107,3 +107,23 @@ Quand les tests sont bons :
 | Erreur « Resend 403 » en mode `?test` | Le domaine n'est pas encore « Verified » dans Resend, ou `MAIL_FROM` n'utilise pas `@dmto.fr`. |
 | L'e-mail n'arrive pas | Regarde les spams, puis **Resend > Emails** pour voir s'il est parti. |
 | contact@dmto.fr ne reçoit plus rien | Les lignes MX d'OVH manquent dans Cloudflare (étape 3). |
+
+---
+
+## Pour les moteurs de recherche et les agents IA
+
+| Adresse | À quoi ça sert |
+|---|---|
+| `/llms.txt`, `/llms-full.txt` | Résumé et contenu complet du site pour les IA |
+| `/openapi.json` | Spécification de l'API (OpenAPI 3.1) |
+| `/api` | API JSON : entreprise, services, zone, recrutement, demandes de devis |
+| `/mcp` | Serveur MCP (Claude, ChatGPT…) |
+| `/a2a`, `/.well-known/agent-card.json` | Agent A2A et sa fiche |
+| `js/webmcp.js` | Outils WebMCP dans le navigateur |
+
+Les données (téléphone, horaires, services, zone) viennent de `functions/api/data.js`.
+Si elles changent : modifier `data.js`, les pages HTML et `llms.txt` / `llms-full.txt`.
+Les données structurées Google des pages sont générées à partir de `data.js`.
+
+Limites : 5 envois par minute et par adresse IP (formulaires, API, MCP, A2A), réponse 429.
+Stockage des clés d'idempotence : KV `dmto-idempotency` (24 h).

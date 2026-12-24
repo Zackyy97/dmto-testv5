@@ -1,0 +1,746 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "DMTO public API",
+    "version": "1.0.0",
+    "summary": "Business data and quote requests for DMTO (fibre optic, EV charging, video surveillance – Limoges, France).",
+    "description": "Read-only endpoints return company details, services, service area and job profiles. POST /api/quote-requests sends a quote request by e-mail to DMTO. No authentication is required. Writes are limited to 5 requests per 60 seconds per IP (HTTP 429 with Retry-After). All errors use the same JSON shape. Also available as an MCP server at https://dmtosarl.com/mcp and an A2A agent (https://dmtosarl.com/.well-known/agent-card.json).",
+    "contact": {
+      "name": "DMTO SARL",
+      "email": "dmto87@outlook.fr",
+      "url": "https://dmtosarl.com"
+    }
+  },
+  "servers": [
+    {
+      "url": "https://dmtosarl.com"
+    }
+  ],
+  "tags": [
+    {
+      "name": "Company"
+    },
+    {
+      "name": "Services"
+    },
+    {
+      "name": "Jobs"
+    },
+    {
+      "name": "Quotes"
+    }
+  ],
+  "paths": {
+    "/api": {
+      "get": {
+        "tags": [
+          "Company"
+        ],
+        "operationId": "getApiIndex",
+        "summary": "API index",
+        "responses": {
+          "200": {
+            "description": "Endpoints and documentation links",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/company": {
+      "get": {
+        "tags": [
+          "Company"
+        ],
+        "operationId": "getCompany",
+        "summary": "Company details: contact, address, hours, service area, key figures",
+        "responses": {
+          "200": {
+            "description": "Company",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/Company"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/services": {
+      "get": {
+        "tags": [
+          "Services"
+        ],
+        "operationId": "searchServices",
+        "summary": "List and search services",
+        "parameters": [
+          {
+            "name": "q",
+            "in": "query",
+            "description": "Free-text search (all words must match), accents ignored.",
+            "schema": {
+              "type": "string"
+            },
+            "example": "panne fibre"
+          },
+          {
+            "name": "category",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "fibre-optique",
+                "bornes-recharge",
+                "videosurveillance"
+              ]
+            }
+          },
+          {
+            "name": "audience",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "particulier",
+                "professionnel",
+                "collectivité",
+                "opérateur"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Matching services",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/Service"
+                      }
+                    },
+                    "meta": {
+                      "$ref": "#/components/schemas/ListMeta"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid parameter",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/services/{id}": {
+      "get": {
+        "tags": [
+          "Services"
+        ],
+        "operationId": "getService",
+        "summary": "One service",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "raccordement-fibre-pto",
+                "sav-depannage-fibre",
+                "audit-otdr",
+                "deploiement-reseaux-ftth-ftto",
+                "raccordement-ftto-entreprise",
+                "reseaux-prives-immeuble",
+                "bornes-recharge",
+                "videosurveillance"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Service",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/Service"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Unknown service id",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/jobs": {
+      "get": {
+        "tags": [
+          "Jobs"
+        ],
+        "operationId": "listJobProfiles",
+        "summary": "Job profiles DMTO is interested in (spontaneous applications)",
+        "parameters": [
+          {
+            "name": "q",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "domain",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Job profiles",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/service-area": {
+      "get": {
+        "tags": [
+          "Company"
+        ],
+        "operationId": "checkServiceArea",
+        "summary": "Check whether DMTO serves a place (give one parameter; postal_code is the most reliable)",
+        "parameters": [
+          {
+            "name": "postal_code",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "pattern": "^\\d{5}$"
+            },
+            "example": "87350"
+          },
+          {
+            "name": "department",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            },
+            "example": "87"
+          },
+          {
+            "name": "city",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            },
+            "example": "Limoges"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Answer; served is true, false, \"partial\" or \"unknown\"",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/ServiceAreaAnswer"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Missing or invalid parameter",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/quote-requests": {
+      "post": {
+        "tags": [
+          "Quotes"
+        ],
+        "operationId": "createQuoteRequest",
+        "summary": "Send a quote request to DMTO (e-mailed to the company)",
+        "description": "Only send with the explicit agreement of the person (consent: true). DMTO replies to the given e-mail. Use an Idempotency-Key header so that retries never send twice (keys are kept 24 h).",
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "maxLength": 255
+            },
+            "description": "Unique key per request. Same key + same body returns the stored response with header Idempotent-Replayed: true. Same key + different body returns 422 idempotency_key_reused."
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/QuoteRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Request received and e-mailed to DMTO",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/QuoteReceipt"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid JSON",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "405": {
+            "description": "Wrong method",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "415": {
+            "description": "Body is not application/json",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation failed (details lists each field) or idempotency key reused",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Rate limited: 5 requests per 60 s per IP",
+            "headers": {
+              "Retry-After": {
+                "schema": {
+                  "type": "integer"
+                },
+                "description": "Seconds to wait"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "502": {
+            "description": "E-mail delivery failed; retry later",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Temporarily unavailable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Error": {
+        "type": "object",
+        "required": [
+          "error"
+        ],
+        "properties": {
+          "error": {
+            "type": "object",
+            "required": [
+              "code",
+              "message"
+            ],
+            "properties": {
+              "code": {
+                "type": "string",
+                "enum": [
+                  "invalid_parameter",
+                  "missing_parameter",
+                  "not_found",
+                  "method_not_allowed",
+                  "unsupported_media_type",
+                  "invalid_json",
+                  "validation_failed",
+                  "idempotency_key_reused",
+                  "rate_limited",
+                  "delivery_failed",
+                  "service_unavailable"
+                ]
+              },
+              "message": {
+                "type": "string"
+              },
+              "details": {},
+              "docs": {
+                "type": "string",
+                "format": "uri"
+              }
+            }
+          }
+        }
+      },
+      "ListMeta": {
+        "type": "object",
+        "properties": {
+          "count": {
+            "type": "integer"
+          },
+          "total": {
+            "type": "integer"
+          },
+          "filters": {
+            "type": "object"
+          }
+        }
+      },
+      "Service": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "category": {
+            "type": "string",
+            "enum": [
+              "fibre-optique",
+              "bornes-recharge",
+              "videosurveillance"
+            ]
+          },
+          "category_name": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "summary": {
+            "type": "string"
+          },
+          "audience": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "keywords": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "quote_url": {
+            "type": "string",
+            "format": "uri"
+          }
+        }
+      },
+      "Company": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "legal_name": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "founded": {
+            "type": "integer"
+          },
+          "siren": {
+            "type": "string"
+          },
+          "vat_id": {
+            "type": "string"
+          },
+          "phone": {
+            "type": "string"
+          },
+          "email": {
+            "type": "string",
+            "format": "email"
+          },
+          "address": {
+            "type": "object"
+          },
+          "geo": {
+            "type": "object"
+          },
+          "opening_hours": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
+          },
+          "service_area": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
+          },
+          "key_figures": {
+            "type": "object"
+          }
+        }
+      },
+      "ServiceAreaAnswer": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "object"
+          },
+          "served": {
+            "oneOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "string",
+                "enum": [
+                  "partial",
+                  "unknown"
+                ]
+              }
+            ]
+          },
+          "coverage": {
+            "type": "string",
+            "enum": [
+              "full",
+              "partial",
+              "none",
+              "unknown"
+            ]
+          },
+          "department": {
+            "type": "object",
+            "properties": {
+              "code": {
+                "type": "string"
+              },
+              "name": {
+                "type": "string"
+              }
+            }
+          },
+          "note": {
+            "type": "string"
+          },
+          "next_step": {
+            "type": "string",
+            "format": "uri"
+          }
+        }
+      },
+      "QuoteRequest": {
+        "type": "object",
+        "required": [
+          "name",
+          "email",
+          "service",
+          "message",
+          "consent"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 120
+          },
+          "email": {
+            "type": "string",
+            "format": "email"
+          },
+          "phone": {
+            "type": "string",
+            "description": "9 to 15 digits"
+          },
+          "service": {
+            "type": "string",
+            "enum": [
+              "Fibre optique",
+              "Bornes électriques",
+              "Vidéosurveillance",
+              "Autre"
+            ],
+            "description": "Aliases accepted: fibre, ftth, borne, recharge, caméra, autre…"
+          },
+          "message": {
+            "type": "string",
+            "minLength": 10,
+            "maxLength": 5000,
+            "description": "The need, with the place (town or postal code)."
+          },
+          "customer_type": {
+            "type": "string",
+            "enum": [
+              "particulier",
+              "professionnel"
+            ]
+          },
+          "company": {
+            "type": "string"
+          },
+          "preferred_date": {
+            "type": "string",
+            "format": "date-time",
+            "description": "Future date, ISO 8601"
+          },
+          "consent": {
+            "type": "boolean",
+            "const": true
+          }
+        },
+        "example": {
+          "name": "Marie Dupont",
+          "email": "marie.dupont@example.fr",
+          "phone": "06 12 34 56 78",
+          "service": "Fibre optique",
+          "message": "Raccordement de la fibre (pose de la PTO) dans une maison neuve à Panazol (87350).",
+          "customer_type": "particulier",
+          "preferred_date": "2027-01-15T10:00:00+01:00",
+          "consent": true
+        }
+      },
+      "QuoteReceipt": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "example": "qr_3f9a1c2b4d5e6f70"
+          },
+          "status": {
+            "type": "string",
+            "const": "received"
+          },
+          "received_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "service": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  },
+  "x-rate-limit": {
+    "writes": "5 requests / 60 s / IP",
+    "response": "429 + Retry-After"
+  },
+  "x-agent-interfaces": {
+    "mcp": "https://dmtosarl.com/mcp",
+    "a2a_agent_card": "https://dmtosarl.com/.well-known/agent-card.json",
+    "llms_txt": "https://dmtosarl.com/llms.txt"
+  }
+}

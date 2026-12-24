@@ -38,52 +38,724 @@
     <link rel="preload" as="image" type="image/webp" imagesrcset="./assets/landing2-960.webp 960w, ./assets/landing2-1600.webp 1600w" imagesizes="(max-width: 900px) 100vw, 50vw" fetchpriority="high" />
     <link rel="stylesheet" href="./css/style.css?v=11" />
     <!-- Données structurées (Google) : fiche entreprise locale -->
+    <!-- AGENTS:START -->
+    <link rel="alternate" type="text/plain" href="https://dmtosarl.com/llms.txt" title="Résumé pour les IA (llms.txt)" />
+    <link rel="service-desc" type="application/openapi+json" href="https://dmtosarl.com/openapi.json" title="API DMTO (OpenAPI)" />
+    <link rel="author" href="https://dmtosarl.com/llms-full.txt" type="text/plain" />
+    <meta name="geo.region" content="FR-87" />
+    <meta name="geo.placename" content="Panazol" />
+    <meta name="geo.position" content="45.8394;1.3106" />
+    <meta name="ICBM" content="45.8394, 1.3106" />
     <script type="application/ld+json">
         {
-            "@context": "https://schema.org",
-            "@type": "LocalBusiness",
-            "name": "DMTO",
-            "legalName": "DMTO SARL",
-            "url": "https://dmtosarl.com/",
-            "logo": "https://dmtosarl.com/assets/icons/icon-512.png",
-            "image": "https://dmtosarl.com/assets/og-image.jpg",
-            "description": "Raccordement, dépannage et audit de fibre optique (FTTH), bornes de recharge et vidéosurveillance près de Limoges, de A à Z.",
-            "telephone": "+33674772487",
-            "email": "dmto87@outlook.fr",
-            "foundingDate": "2020",
-            "vatID": "FR87884189945",
-            "openingHoursSpecification": [{
-                "@type": "OpeningHoursSpecification",
-                "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
-                "opens": "09:00",
-                "closes": "12:00"
-            }, {
-                "@type": "OpeningHoursSpecification",
-                "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
-                "opens": "13:00",
-                "closes": "16:00"
-            }],
-            "address": {
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              "@type": [
+                "LocalBusiness",
+                "ProfessionalService"
+              ],
+              "@id": "https://dmtosarl.com/#organization",
+              "name": "DMTO",
+              "legalName": "DMTO SARL",
+              "alternateName": "DMTO SARL",
+              "description": "Entreprise spécialisée dans les réseaux de fibre optique (FTTH/FTTO) et les infrastructures télécoms : raccordement, dépannage (SAV), audits OTDR, déploiement de réseaux, ainsi que l’installation de bornes de recharge et de vidéosurveillance, près de Limoges.",
+              "url": "https://dmtosarl.com/",
+              "logo": {
+                "@type": "ImageObject",
+                "url": "https://dmtosarl.com/assets/icons/icon-512.png",
+                "width": 512,
+                "height": 512
+              },
+              "image": "https://dmtosarl.com/assets/og-image.jpg",
+              "telephone": "+33674772487",
+              "email": "dmto87@outlook.fr",
+              "foundingDate": "2020",
+              "vatID": "FR87884189945",
+              "identifier": {
+                "@type": "PropertyValue",
+                "propertyID": "SIREN",
+                "value": "884189945"
+              },
+              "address": {
                 "@type": "PostalAddress",
-                "postalCode": "87350",
                 "addressLocality": "Panazol",
+                "postalCode": "87350",
+                "addressRegion": "Haute-Vienne",
                 "addressCountry": "FR"
+              },
+              "geo": {
+                "@type": "GeoCoordinates",
+                "latitude": 45.8394,
+                "longitude": 1.3106
+              },
+              "hasMap": "https://www.google.com/maps/search/?api=1&query=Panazol%2087350",
+              "openingHoursSpecification": [
+                {
+                  "@type": "OpeningHoursSpecification",
+                  "dayOfWeek": [
+                    "Monday",
+                    "Tuesday",
+                    "Wednesday",
+                    "Thursday",
+                    "Friday"
+                  ],
+                  "opens": "09:00",
+                  "closes": "12:00"
+                },
+                {
+                  "@type": "OpeningHoursSpecification",
+                  "dayOfWeek": [
+                    "Monday",
+                    "Tuesday",
+                    "Wednesday",
+                    "Thursday",
+                    "Friday"
+                  ],
+                  "opens": "13:00",
+                  "closes": "16:00"
+                }
+              ],
+              "areaServed": [
+                {
+                  "@type": "AdministrativeArea",
+                  "name": "Haute-Vienne",
+                  "identifier": "87",
+                  "containedInPlace": {
+                    "@type": "AdministrativeArea",
+                    "name": "Nouvelle-Aquitaine"
+                  }
+                },
+                {
+                  "@type": "AdministrativeArea",
+                  "name": "Corrèze",
+                  "identifier": "19",
+                  "containedInPlace": {
+                    "@type": "AdministrativeArea",
+                    "name": "Nouvelle-Aquitaine"
+                  }
+                },
+                {
+                  "@type": "AdministrativeArea",
+                  "name": "Creuse",
+                  "identifier": "23",
+                  "containedInPlace": {
+                    "@type": "AdministrativeArea",
+                    "name": "Nouvelle-Aquitaine"
+                  }
+                },
+                {
+                  "@type": "AdministrativeArea",
+                  "name": "Dordogne (nord)",
+                  "identifier": "24",
+                  "containedInPlace": {
+                    "@type": "AdministrativeArea",
+                    "name": "Nouvelle-Aquitaine"
+                  }
+                }
+              ],
+              "contactPoint": [
+                {
+                  "@type": "ContactPoint",
+                  "contactType": "customer service",
+                  "telephone": "+33674772487",
+                  "email": "dmto87@outlook.fr",
+                  "areaServed": "FR",
+                  "availableLanguage": [
+                    "French"
+                  ]
+                }
+              ],
+              "knowsAbout": [
+                "Fibre optique",
+                "FTTH",
+                "FTTO",
+                "Raccordement fibre",
+                "Prise terminale optique (PTO)",
+                "Réflectométrie OTDR",
+                "Soudure fibre optique",
+                "Bornes de recharge pour véhicules électriques",
+                "Vidéosurveillance"
+              ],
+              "hasOfferCatalog": {
+                "@type": "OfferCatalog",
+                "name": "Services DMTO",
+                "itemListElement": [
+                  {
+                    "@type": "OfferCatalog",
+                    "name": "Fibre optique",
+                    "itemListElement": [
+                      {
+                        "@type": "Offer",
+                        "itemOffered": {
+                          "@id": "https://dmtosarl.com/services.html#raccordement-fibre-pto"
+                        }
+                      },
+                      {
+                        "@type": "Offer",
+                        "itemOffered": {
+                          "@id": "https://dmtosarl.com/services.html#sav-depannage-fibre"
+                        }
+                      },
+                      {
+                        "@type": "Offer",
+                        "itemOffered": {
+                          "@id": "https://dmtosarl.com/services.html#audit-otdr"
+                        }
+                      },
+                      {
+                        "@type": "Offer",
+                        "itemOffered": {
+                          "@id": "https://dmtosarl.com/services.html#deploiement-reseaux-ftth-ftto"
+                        }
+                      },
+                      {
+                        "@type": "Offer",
+                        "itemOffered": {
+                          "@id": "https://dmtosarl.com/services.html#raccordement-ftto-entreprise"
+                        }
+                      },
+                      {
+                        "@type": "Offer",
+                        "itemOffered": {
+                          "@id": "https://dmtosarl.com/services.html#reseaux-prives-immeuble"
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "@type": "OfferCatalog",
+                    "name": "Bornes électriques non communicantes",
+                    "itemListElement": [
+                      {
+                        "@type": "Offer",
+                        "itemOffered": {
+                          "@id": "https://dmtosarl.com/services.html#bornes-recharge"
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "@type": "OfferCatalog",
+                    "name": "Vidéosurveillance",
+                    "itemListElement": [
+                      {
+                        "@type": "Offer",
+                        "itemOffered": {
+                          "@id": "https://dmtosarl.com/services.html#videosurveillance"
+                        }
+                      }
+                    ]
+                  }
+                ]
+              },
+              "slogan": "Fibre optique, bornes de recharge et vidéosurveillance près de Limoges"
             },
-            "areaServed": [{
-                "@type": "AdministrativeArea",
-                "name": "Corrèze"
-            }, {
-                "@type": "AdministrativeArea",
-                "name": "Creuse"
-            }, {
-                "@type": "AdministrativeArea",
-                "name": "Dordogne (nord)"
-            }, {
-                "@type": "AdministrativeArea",
-                "name": "Haute-Vienne"
-            }]
+            {
+              "@type": "WebSite",
+              "@id": "https://dmtosarl.com/#website",
+              "url": "https://dmtosarl.com/",
+              "name": "DMTO",
+              "alternateName": "DMTO SARL",
+              "inLanguage": "fr-FR",
+              "publisher": {
+                "@id": "https://dmtosarl.com/#organization"
+              }
+            },
+            {
+              "@type": "Service",
+              "@id": "https://dmtosarl.com/services.html#raccordement-fibre-pto",
+              "name": "Pose et raccordement de prise optique (PTO)",
+              "description": "Pose et raccordement de la prise terminale optique chez les particuliers et les professionnels, dans les règles de l’art.",
+              "serviceType": "Pose et raccordement de prise optique (PTO)",
+              "category": "Fibre optique",
+              "provider": {
+                "@id": "https://dmtosarl.com/#organization"
+              },
+              "areaServed": [
+                {
+                  "@type": "AdministrativeArea",
+                  "name": "Haute-Vienne",
+                  "identifier": "87",
+                  "containedInPlace": {
+                    "@type": "AdministrativeArea",
+                    "name": "Nouvelle-Aquitaine"
+                  }
+                },
+                {
+                  "@type": "AdministrativeArea",
+                  "name": "Corrèze",
+                  "identifier": "19",
+                  "containedInPlace": {
+                    "@type": "AdministrativeArea",
+                    "name": "Nouvelle-Aquitaine"
+                  }
+                },
+                {
+                  "@type": "AdministrativeArea",
+                  "name": "Creuse",
+                  "identifier": "23",
+                  "containedInPlace": {
+                    "@type": "AdministrativeArea",
+                    "name": "Nouvelle-Aquitaine"
+                  }
+                },
+                {
+                  "@type": "AdministrativeArea",
+                  "name": "Dordogne (nord)",
+                  "identifier": "24",
+                  "containedInPlace": {
+                    "@type": "AdministrativeArea",
+                    "name": "Nouvelle-Aquitaine"
+                  }
+                }
+              ],
+              "audience": {
+                "@type": "Audience",
+                "audienceType": "particulier, professionnel"
+              },
+              "url": "https://dmtosarl.com/services.html",
+              "potentialAction": {
+                "@type": "QuoteAction",
+                "target": "https://dmtosarl.com/devis.html",
+                "name": "Demander un devis"
+              }
+            },
+            {
+              "@type": "Service",
+              "@id": "https://dmtosarl.com/services.html#sav-depannage-fibre",
+              "name": "SAV et dépannage fibre",
+              "description": "Recherche de panne de l’armoire optique jusqu’à la prise terminale du client, et réparation à la source.",
+              "serviceType": "SAV et dépannage fibre",
+              "category": "Fibre optique",
+              "provider": {
+                "@id": "https://dmtosarl.com/#organization"
+              },
+              "areaServed": [
+                {
+                  "@type": "AdministrativeArea",
+                  "name": "Haute-Vienne",
+                  "identifier": "87",
+                  "containedInPlace": {
+                    "@type": "AdministrativeArea",
+                    "name": "Nouvelle-Aquitaine"
+                  }
+                },
+                {
+                  "@type": "AdministrativeArea",
+                  "name": "Corrèze",
+                  "identifier": "19",
+                  "containedInPlace": {
+                    "@type": "AdministrativeArea",
+                    "name": "Nouvelle-Aquitaine"
+                  }
+                },
+                {
+                  "@type": "AdministrativeArea",
+                  "name": "Creuse",
+                  "identifier": "23",
+                  "containedInPlace": {
+                    "@type": "AdministrativeArea",
+                    "name": "Nouvelle-Aquitaine"
+                  }
+                },
+                {
+                  "@type": "AdministrativeArea",
+                  "name": "Dordogne (nord)",
+                  "identifier": "24",
+                  "containedInPlace": {
+                    "@type": "AdministrativeArea",
+                    "name": "Nouvelle-Aquitaine"
+                  }
+                }
+              ],
+              "audience": {
+                "@type": "Audience",
+                "audienceType": "particulier, professionnel"
+              },
+              "url": "https://dmtosarl.com/services.html",
+              "potentialAction": {
+                "@type": "QuoteAction",
+                "target": "https://dmtosarl.com/devis.html",
+                "name": "Demander un devis"
+              }
+            },
+            {
+              "@type": "Service",
+              "@id": "https://dmtosarl.com/services.html#audit-otdr",
+              "name": "Audits FTTH et tests de liens optiques (OTDR)",
+              "description": "Diagnostics par réflectométrie (OTDR) pour détecter, localiser et analyser les défauts, reconstruction du tracé optique, tests de performance et préconisations correctives.",
+              "serviceType": "Audits FTTH et tests de liens optiques (OTDR)",
+              "category": "Fibre optique",
+              "provider": {
+                "@id": "https://dmtosarl.com/#organization"
+              },
+              "areaServed": [
+                {
+                  "@type": "AdministrativeArea",
+                  "name": "Haute-Vienne",
+                  "identifier": "87",
+                  "containedInPlace": {
+                    "@type": "AdministrativeArea",
+                    "name": "Nouvelle-Aquitaine"
+                  }
+                },
+                {
+                  "@type": "AdministrativeArea",
+                  "name": "Corrèze",
+                  "identifier": "19",
+                  "containedInPlace": {
+                    "@type": "AdministrativeArea",
+                    "name": "Nouvelle-Aquitaine"
+                  }
+                },
+                {
+                  "@type": "AdministrativeArea",
+                  "name": "Creuse",
+                  "identifier": "23",
+                  "containedInPlace": {
+                    "@type": "AdministrativeArea",
+                    "name": "Nouvelle-Aquitaine"
+                  }
+                },
+                {
+                  "@type": "AdministrativeArea",
+                  "name": "Dordogne (nord)",
+                  "identifier": "24",
+                  "containedInPlace": {
+                    "@type": "AdministrativeArea",
+                    "name": "Nouvelle-Aquitaine"
+                  }
+                }
+              ],
+              "audience": {
+                "@type": "Audience",
+                "audienceType": "professionnel, collectivité, opérateur"
+              },
+              "url": "https://dmtosarl.com/services.html",
+              "potentialAction": {
+                "@type": "QuoteAction",
+                "target": "https://dmtosarl.com/devis.html",
+                "name": "Demander un devis"
+              }
+            },
+            {
+              "@type": "Service",
+              "@id": "https://dmtosarl.com/services.html#deploiement-reseaux-ftth-ftto",
+              "name": "Déploiement et maintenance de réseaux FTTx",
+              "description": "Déploiement, tirage et raccordement de câbles optiques (y compris sur domaine public, chantier balisé), soudure par fusion, maintenance et expertise de liaisons en zone rurale.",
+              "serviceType": "Déploiement et maintenance de réseaux FTTx",
+              "category": "Fibre optique",
+              "provider": {
+                "@id": "https://dmtosarl.com/#organization"
+              },
+              "areaServed": [
+                {
+                  "@type": "AdministrativeArea",
+                  "name": "Haute-Vienne",
+                  "identifier": "87",
+                  "containedInPlace": {
+                    "@type": "AdministrativeArea",
+                    "name": "Nouvelle-Aquitaine"
+                  }
+                },
+                {
+                  "@type": "AdministrativeArea",
+                  "name": "Corrèze",
+                  "identifier": "19",
+                  "containedInPlace": {
+                    "@type": "AdministrativeArea",
+                    "name": "Nouvelle-Aquitaine"
+                  }
+                },
+                {
+                  "@type": "AdministrativeArea",
+                  "name": "Creuse",
+                  "identifier": "23",
+                  "containedInPlace": {
+                    "@type": "AdministrativeArea",
+                    "name": "Nouvelle-Aquitaine"
+                  }
+                },
+                {
+                  "@type": "AdministrativeArea",
+                  "name": "Dordogne (nord)",
+                  "identifier": "24",
+                  "containedInPlace": {
+                    "@type": "AdministrativeArea",
+                    "name": "Nouvelle-Aquitaine"
+                  }
+                }
+              ],
+              "audience": {
+                "@type": "Audience",
+                "audienceType": "opérateur, collectivité, professionnel"
+              },
+              "url": "https://dmtosarl.com/services.html",
+              "potentialAction": {
+                "@type": "QuoteAction",
+                "target": "https://dmtosarl.com/devis.html",
+                "name": "Demander un devis"
+              }
+            },
+            {
+              "@type": "Service",
+              "@id": "https://dmtosarl.com/services.html#raccordement-ftto-entreprise",
+              "name": "Raccordement FTTO en entreprise",
+              "description": "Brassage et mise en service des liens fibre jusqu’à la baie informatique.",
+              "serviceType": "Raccordement FTTO en entreprise",
+              "category": "Fibre optique",
+              "provider": {
+                "@id": "https://dmtosarl.com/#organization"
+              },
+              "areaServed": [
+                {
+                  "@type": "AdministrativeArea",
+                  "name": "Haute-Vienne",
+                  "identifier": "87",
+                  "containedInPlace": {
+                    "@type": "AdministrativeArea",
+                    "name": "Nouvelle-Aquitaine"
+                  }
+                },
+                {
+                  "@type": "AdministrativeArea",
+                  "name": "Corrèze",
+                  "identifier": "19",
+                  "containedInPlace": {
+                    "@type": "AdministrativeArea",
+                    "name": "Nouvelle-Aquitaine"
+                  }
+                },
+                {
+                  "@type": "AdministrativeArea",
+                  "name": "Creuse",
+                  "identifier": "23",
+                  "containedInPlace": {
+                    "@type": "AdministrativeArea",
+                    "name": "Nouvelle-Aquitaine"
+                  }
+                },
+                {
+                  "@type": "AdministrativeArea",
+                  "name": "Dordogne (nord)",
+                  "identifier": "24",
+                  "containedInPlace": {
+                    "@type": "AdministrativeArea",
+                    "name": "Nouvelle-Aquitaine"
+                  }
+                }
+              ],
+              "audience": {
+                "@type": "Audience",
+                "audienceType": "professionnel"
+              },
+              "url": "https://dmtosarl.com/services.html",
+              "potentialAction": {
+                "@type": "QuoteAction",
+                "target": "https://dmtosarl.com/devis.html",
+                "name": "Demander un devis"
+              }
+            },
+            {
+              "@type": "Service",
+              "@id": "https://dmtosarl.com/services.html#reseaux-prives-immeuble",
+              "name": "Création de réseaux privés en immeuble",
+              "description": "Conception et réalisation de réseaux optiques privés à l’intérieur des immeubles.",
+              "serviceType": "Création de réseaux privés en immeuble",
+              "category": "Fibre optique",
+              "provider": {
+                "@id": "https://dmtosarl.com/#organization"
+              },
+              "areaServed": [
+                {
+                  "@type": "AdministrativeArea",
+                  "name": "Haute-Vienne",
+                  "identifier": "87",
+                  "containedInPlace": {
+                    "@type": "AdministrativeArea",
+                    "name": "Nouvelle-Aquitaine"
+                  }
+                },
+                {
+                  "@type": "AdministrativeArea",
+                  "name": "Corrèze",
+                  "identifier": "19",
+                  "containedInPlace": {
+                    "@type": "AdministrativeArea",
+                    "name": "Nouvelle-Aquitaine"
+                  }
+                },
+                {
+                  "@type": "AdministrativeArea",
+                  "name": "Creuse",
+                  "identifier": "23",
+                  "containedInPlace": {
+                    "@type": "AdministrativeArea",
+                    "name": "Nouvelle-Aquitaine"
+                  }
+                },
+                {
+                  "@type": "AdministrativeArea",
+                  "name": "Dordogne (nord)",
+                  "identifier": "24",
+                  "containedInPlace": {
+                    "@type": "AdministrativeArea",
+                    "name": "Nouvelle-Aquitaine"
+                  }
+                }
+              ],
+              "audience": {
+                "@type": "Audience",
+                "audienceType": "professionnel, bailleur, syndic"
+              },
+              "url": "https://dmtosarl.com/services.html",
+              "potentialAction": {
+                "@type": "QuoteAction",
+                "target": "https://dmtosarl.com/devis.html",
+                "name": "Demander un devis"
+              }
+            },
+            {
+              "@type": "Service",
+              "@id": "https://dmtosarl.com/services.html#bornes-recharge",
+              "name": "Bornes de recharge (non communicantes)",
+              "description": "Étude du site et du besoin, installation et mise en service de bornes de recharge pour véhicules électriques en maison individuelle, maintenance et dépannage.",
+              "serviceType": "Bornes de recharge (non communicantes)",
+              "category": "Bornes électriques non communicantes",
+              "provider": {
+                "@id": "https://dmtosarl.com/#organization"
+              },
+              "areaServed": [
+                {
+                  "@type": "AdministrativeArea",
+                  "name": "Haute-Vienne",
+                  "identifier": "87",
+                  "containedInPlace": {
+                    "@type": "AdministrativeArea",
+                    "name": "Nouvelle-Aquitaine"
+                  }
+                },
+                {
+                  "@type": "AdministrativeArea",
+                  "name": "Corrèze",
+                  "identifier": "19",
+                  "containedInPlace": {
+                    "@type": "AdministrativeArea",
+                    "name": "Nouvelle-Aquitaine"
+                  }
+                },
+                {
+                  "@type": "AdministrativeArea",
+                  "name": "Creuse",
+                  "identifier": "23",
+                  "containedInPlace": {
+                    "@type": "AdministrativeArea",
+                    "name": "Nouvelle-Aquitaine"
+                  }
+                },
+                {
+                  "@type": "AdministrativeArea",
+                  "name": "Dordogne (nord)",
+                  "identifier": "24",
+                  "containedInPlace": {
+                    "@type": "AdministrativeArea",
+                    "name": "Nouvelle-Aquitaine"
+                  }
+                }
+              ],
+              "audience": {
+                "@type": "Audience",
+                "audienceType": "particulier"
+              },
+              "url": "https://dmtosarl.com/services.html",
+              "potentialAction": {
+                "@type": "QuoteAction",
+                "target": "https://dmtosarl.com/devis.html",
+                "name": "Demander un devis"
+              }
+            },
+            {
+              "@type": "Service",
+              "@id": "https://dmtosarl.com/services.html#videosurveillance",
+              "name": "Vidéosurveillance",
+              "description": "Étude et implantation des caméras, installation et paramétrage (y compris consultation à distance), maintenance et évolutions, pour maisons, commerces et locaux professionnels.",
+              "serviceType": "Vidéosurveillance",
+              "category": "Vidéosurveillance",
+              "provider": {
+                "@id": "https://dmtosarl.com/#organization"
+              },
+              "areaServed": [
+                {
+                  "@type": "AdministrativeArea",
+                  "name": "Haute-Vienne",
+                  "identifier": "87",
+                  "containedInPlace": {
+                    "@type": "AdministrativeArea",
+                    "name": "Nouvelle-Aquitaine"
+                  }
+                },
+                {
+                  "@type": "AdministrativeArea",
+                  "name": "Corrèze",
+                  "identifier": "19",
+                  "containedInPlace": {
+                    "@type": "AdministrativeArea",
+                    "name": "Nouvelle-Aquitaine"
+                  }
+                },
+                {
+                  "@type": "AdministrativeArea",
+                  "name": "Creuse",
+                  "identifier": "23",
+                  "containedInPlace": {
+                    "@type": "AdministrativeArea",
+                    "name": "Nouvelle-Aquitaine"
+                  }
+                },
+                {
+                  "@type": "AdministrativeArea",
+                  "name": "Dordogne (nord)",
+                  "identifier": "24",
+                  "containedInPlace": {
+                    "@type": "AdministrativeArea",
+                    "name": "Nouvelle-Aquitaine"
+                  }
+                }
+              ],
+              "audience": {
+                "@type": "Audience",
+                "audienceType": "particulier, professionnel"
+              },
+              "url": "https://dmtosarl.com/services.html",
+              "potentialAction": {
+                "@type": "QuoteAction",
+                "target": "https://dmtosarl.com/devis.html",
+                "name": "Demander un devis"
+              }
+            },
+            {
+              "@type": "WebPage",
+              "@id": "https://dmtosarl.com/#webpage",
+              "url": "https://dmtosarl.com/",
+              "name": "Fibre optique près de Limoges : raccordement et dépannage | DMTO",
+              "description": "Raccordement, panne ou audit de votre fibre près de Limoges ? DMTO s’occupe de tout, de A à Z, en Haute-Vienne, Corrèze, Creuse et nord Dordogne.",
+              "isPartOf": {
+                "@id": "https://dmtosarl.com/#website"
+              },
+              "about": {
+                "@id": "https://dmtosarl.com/#organization"
+              },
+              "primaryImageOfPage": {
+                "@type": "ImageObject",
+                "url": "https://dmtosarl.com/assets/og-image.jpg"
+              },
+              "inLanguage": "fr-FR"
+            }
+          ]
         }
     </script>
+    <!-- AGENTS:END -->
 </head>
 
 
@@ -648,7 +1320,7 @@
                     <a href="tel:+33674772487">06 74 77 24 87</a><br /><a href="mailto:dmto87@outlook.fr">dmto87@outlook.fr</a>
                 </p>
             </div>
-            <form class="f rv" action="/api/contact" method="post" enctype="multipart/form-data" data-form="contact" novalidate>
+            <form class="f rv" action="/api/contact" method="post" enctype="multipart/form-data" data-form="contact" toolname="contact_dmto" tooldescription="Message de contact à DMTO : nom, e-mail, service concerné et message." novalidate>
                 <input type="hidden" name="subject" value="Nouveau message de contact" />
                 <div class="hp" aria-hidden="true">
                     <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" />
@@ -715,10 +1387,11 @@
             <path
                 d="M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2zm5.2 14c-.2.6-1.300 1.200-1.800 1.200-.5.1-1 .2-3.300-.7-2.800-1.200-4.600-4-4.700-4.200-.1-.2-1.100-1.500-1.100-2.800s.7-2 .9-2.300c.3-.3.600-.3.800-.3h.5c.2 0 .4 0 .6.500l.8 2c.1.200.1.400 0 .5l-.4.600c-.1.200-.3.300-.1.600.2.300.8 1.300 1.700 2.100 1.100 1 2.100 1.300 2.400 1.500.3.100.5.100.6-.1l.9-1.100c.2-.3.400-.2.600-.1l1.900.9c.3.100.5.200.5.400.1.100.1.700-.1 1.300z" />
         </svg></a>
-    <script src="./js/main.js?v=11"></script>
+    <script src="./js/main.js?v=12"></script>
+    <script src="./js/webmcp.js?v=1" defer></script>
     <script src="./js/fiber.js?v=11"></script>
     <script src="./js/i18n.js?v=11"></script>
-    <script src="./js/map.js?v=11"></script>
+    <script src="./js/map.js?v=12"></script>
 </body>
 
 </html>

@@ -1,4 +1,42 @@
+# DMTO – https://dmtosarl.com
+# Search engines and AI assistants are welcome.
+# Résumé pour les IA : https://dmtosarl.com/llms.txt
+# API : https://dmtosarl.com/openapi.json · MCP : https://dmtosarl.com/mcp
+
+# Content signals (https://contentsignals.org): search, AI answers and AI training allowed
+Content-Signal: search=yes, ai-input=yes, ai-train=yes
+
 User-agent: *
 Allow: /
+Disallow: /api/contact
+
+# Search engines
+User-agent: Googlebot
+User-agent: Bingbot
+User-agent: DuckDuckBot
+User-agent: Applebot
+User-agent: YandexBot
+User-agent: Qwantbot
+Allow: /
+Disallow: /api/contact
+
+# AI assistants and AI search
+User-agent: GPTBot
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: ClaudeBot
+User-agent: Claude-User
+User-agent: Claude-SearchBot
+User-agent: PerplexityBot
+User-agent: Perplexity-User
+User-agent: Google-Extended
+User-agent: Applebot-Extended
+User-agent: Meta-ExternalAgent
+User-agent: MistralAI-User
+User-agent: CCBot
+User-agent: Amazonbot
+User-agent: DuckAssistBot
+Allow: /
+Disallow: /api/contact
 
 Sitemap: https://dmtosarl.com/sitemap.xml

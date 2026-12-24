@@ -7,7 +7,7 @@
     const ZONE = { url: './assets/zone-intervention.geojson', bounds: [[0.335, 44.924], [2.611, 46.455]] };
     const HOURS = [
         [9, 12],
-        [14, 16]
+        [13, 16]
     ];
     const MAPLIBRE = 'https://cdn.jsdelivr.net/npm/maplibre-gl@5.24.0/dist/';
     const STYLE = 'https://tiles.openfreemap.org/styles/dark';

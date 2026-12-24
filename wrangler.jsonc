@@ -1,6 +1,7 @@
 // Cloudflare Workers configuration for the DMTO site.
 // The site is static (HTML/CSS/JS) and served as "assets".
-// worker.js only handles /api/contact (forms sent via Resend, with attachments).
+// worker.js handles the forms (/api/contact) and the endpoints for AI agents
+// (/api, /mcp, /a2a, /.well-known/...).
 {
     "$schema": "node_modules/wrangler/config-schema.json",
     // Must match the project name in Cloudflare
@@ -13,9 +14,13 @@
         "not_found_handling": "404-page",
         // keep addresses as /devis.html (no redirect to /devis)
         "html_handling": "none",
-        // the Worker answers these first: "/" -> index.html, /api/* -> form sending
-        "run_worker_first": ["/", "/api/*"]
+        // the Worker answers these first
+        "run_worker_first": ["/", "/api", "/api/*", "/mcp", "/mcp/*", "/a2a", "/a2a/*", "/.well-known/*"]
     },
+    // Idempotency keys for quote requests (24 h)
+    "kv_namespaces": [{ "binding": "IDEMPOTENCY", "id": "f16a58ab6a7e46bd915cc0288e6cd677" }],
+    // 5 write requests per minute per IP (forms, API, MCP, A2A)
+    "ratelimits": [{ "name": "RATE_LIMITER", "namespace_id": "8701", "simple": { "limit": 5, "period": 60 } }],
     // Keeps MAIL_TO / MAIL_FROM entered in the Cloudflare dashboard on every deploy
     "keep_vars": true,
     "observability": { "enabled": true }

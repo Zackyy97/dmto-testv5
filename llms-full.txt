@@ -1,0 +1,113 @@
+# DMTO – fibre optique, bornes de recharge et vidéosurveillance près de Limoges
+
+> Contenu complet du site https://dmtosarl.com en Markdown, pour les assistants IA et les moteurs de recherche. Résumé court : https://dmtosarl.com/llms.txt
+
+## L'entreprise
+
+- Nom : DMTO (raison sociale : DMTO SARL)
+- Création : 2020
+- Siège : Panazol (87350), Haute-Vienne, Nouvelle-Aquitaine, France – près de Limoges
+- SIREN : 884 189 945 · TVA intracommunautaire : FR87884189945
+- Téléphone : +33 6 74 77 24 87 (06 74 77 24 87) · WhatsApp : https://wa.me/33674772487
+- E-mail : dmto87@outlook.fr
+- Site : https://dmtosarl.com
+- Horaires : du lundi au vendredi, 9h – 12h et 13h – 16h (heure de Paris)
+- Zone d'intervention : Haute-Vienne (87), Corrèze (19), Creuse (23) et nord de la Dordogne (24)
+
+DMTO est une entreprise spécialisée dans les réseaux de fibre optique (FTTH) et les infrastructures télécoms.
+
+Forte de plus de 15 ans d'expérience de son gérant dans le domaine du FTTH, DMTO s'appuie sur une expertise acquise sur le terrain, au cœur des projets de déploiement et de maintenance des réseaux en Nouvelle-Aquitaine et dans le sud de la France.
+
+La force de DMTO réside également dans ses équipes : des techniciens qualifiés, expérimentés et engagés. Entreprise à taille humaine, DMTO cultive l'esprit d'équipe, la proximité, la réactivité et l'exigence du travail bien fait, pour des solutions fiables, conformes aux standards des opérateurs et adaptées aux contraintes réelles du terrain.
+
+DMTO accompagne ses clients sur l'ensemble de la chaîne fibre : raccordement FTTH, diagnostic de dysfonctionnements, remise en conformité des installations, maintenance préventive et audits techniques.
+
+### Chiffres clés
+
+- Plus de 900 km de câbles optiques déployés
+- Plus de 4 000 foyers rendus éligibles à la fibre optique
+- Plus de 1 500 expertises de lignes optiques interconnectées
+
+### Mission et valeurs
+
+Mission : fournir des solutions fiables, performantes et durables en fibre optique (FTTH) et réseaux télécoms, avec rigueur et méthode, conformes aux standards des opérateurs, sans compromis sur la qualité, la sécurité et la pérennité des infrastructures ; accompagner les clients dans la durée.
+
+Valeurs : intégrité et transparence ; exigence technique ; engagement terrain ; fiabilité durable.
+
+### Pourquoi choisir DMTO
+
+- Interventions conformes aux standards télécoms
+- Diagnostic précis et solutions durables
+- Réactivité et professionnalisme
+- Accompagnement sur mesure
+
+## Services
+
+### Fibre optique (FTTH / FTTO)
+
+- Pose et raccordement de prise terminale optique (PTO) chez les particuliers et les professionnels, dans les règles de l'art.
+- SAV et dépannage : recherche de panne de l'armoire optique jusqu'à la prise du client, réparation à la source.
+- Audits FTTH et tests de liens optiques : diagnostics par réflectométrie (OTDR) pour détecter, localiser et analyser les défauts ; reconstruction du tracé optique ; tests de performance ; préconisations correctives.
+- Déploiement et maintenance de réseaux FTTx : déroulage et tirage de câbles (y compris sur le domaine public, chantier balisé et sécurisé), soudure de fibres par fusion dans les boîtiers de protection d'épissures, maintenance et expertise de liaisons optiques en zone rurale.
+- Raccordement FTTO en entreprise : brassage et mise en service des liens fibre jusqu'à la baie informatique.
+- Création de réseaux privés en immeuble.
+- Clients : particuliers, professionnels, entreprises, collectivités, opérateurs (sous-traitance et partenariats possibles).
+
+### Bornes électriques non communicantes (recharge de véhicules électriques)
+
+- Borne de recharge non communicante pour maison individuelle
+- Étude du site et du besoin
+- Installation et mise en service
+- Maintenance et dépannage
+
+### Vidéosurveillance
+
+- Systèmes de vidéosurveillance pour maisons, commerces et locaux professionnels
+- Étude et implantation des caméras
+- Installation et paramétrage (consultation à distance)
+- Maintenance et évolutions
+
+## Comment se déroule une intervention
+
+1. Échange : étude du besoin et du site.
+2. Devis : une proposition claire et détaillée.
+3. Installation : intervention dans les règles de l'art et le respect des normes en vigueur.
+4. Suivi : maintenance et assistance après la mise en service.
+
+## Demander un devis ou contacter DMTO
+
+- Formulaire de devis : https://dmtosarl.com/devis.html (service, besoin, créneau souhaité, jusqu'à 5 pièces jointes PDF/JPG/PNG/WEBP/DOCX, 10 Mo au total)
+- Formulaire de contact : https://dmtosarl.com/#contact
+- Téléphone : 06 74 77 24 87 · E-mail : dmto87@outlook.fr · WhatsApp : https://wa.me/33674772487
+- Réponse : par e-mail ou téléphone, en général sous 1 à 2 jours ouvrés.
+
+## Recrutement
+
+Aucune offre précise n'est publiée pour le moment ; les candidatures spontanées sont bienvenues pour :
+
+- Technicien·ne fibre optique – Panazol (87)
+- Installateur·rice (bornes électriques / vidéosurveillance) – Panazol (87)
+
+Candidature (CV et lettre en PDF ou DOCX) : https://dmtosarl.com/recrutement.html#candidature
+
+## Interfaces pour agents IA
+
+- MCP (Model Context Protocol), Streamable HTTP, sans authentification : https://dmtosarl.com/mcp
+  - get_company_info – coordonnées, horaires, zone, chiffres clés
+  - search_services – recherche dans les services (q, category, audience)
+  - check_service_area – zone desservie (postal_code, department ou city)
+  - list_job_profiles – profils recherchés
+  - request_quote – envoie une demande de devis à DMTO (consent: true obligatoire)
+- API REST JSON : https://dmtosarl.com/api – spécification OpenAPI 3.1 : https://dmtosarl.com/openapi.json
+  - GET /api/company · GET /api/services?q=&category=&audience= · GET /api/services/{id} · GET /api/jobs?q=&domain= · GET /api/service-area?postal_code=
+  - POST /api/quote-requests (JSON ; en-tête Idempotency-Key recommandé)
+  - Réponses { "data", "meta" } ; erreurs { "error": { "code", "message", "details" } }
+  - Limite : 5 écritures par minute et par IP (HTTP 429 + Retry-After)
+- A2A (Agent2Agent) : fiche https://dmtosarl.com/.well-known/agent-card.json, point d'entrée https://dmtosarl.com/a2a (JSON-RPC « message/send »)
+- Dans le navigateur (WebMCP) : la page expose les mêmes outils via navigator.modelContext quand le navigateur le permet.
+
+Bonnes pratiques : vérifier la zone avant une demande ; ne jamais envoyer une demande de devis sans l'accord explicite de la personne ; ne pas inventer de prix (les devis sont établis après étude).
+
+## Mentions
+
+© DMTO SARL. Siège : Panazol (87350), France. SIREN 884 189 945.

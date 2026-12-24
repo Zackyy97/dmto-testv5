@@ -20,6 +20,7 @@
  */
 
 import { buildEmail, kindOf } from './email-template.js';
+import { isReady, oneLine, isEmail, rateLimit, sendMail } from './shared.js';
 
 // Limites (les mêmes que dans les formulaires du site)
 const MAX_FILES = 5;
@@ -38,17 +39,10 @@ const json = (body, status = 200) =>
         headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' },
     });
 
-const isReady = (env) => Boolean(env.RESEND_API_KEY && env.MAIL_TO && env.MAIL_FROM);
 
 const escapeHtml = (s) =>
     String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 
-const oneLine = (s, max) =>
-    String(s || '')
-        .replace(/[\r\n\t]+/g, ' ')
-        .replace(/\s+/g, ' ')
-        .trim()
-        .slice(0, max);
 
 const extOf = (name) => (String(name).includes('.') ? String(name).split('.').pop() : '').toLowerCase();
 
@@ -69,7 +63,6 @@ const toBase64 = (buffer) => {
     return btoa(bin);
 };
 
-const isEmail = (s) => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(s);
 
 // Le formulaire doit venir du site lui-même (évite qu'un autre site s'en serve)
 const sameOrigin = (request) => {
@@ -89,6 +82,12 @@ export const onRequestGet = ({ env }) => json({ ready: isReady(env) });
 export async function onRequestPost({ request, env }) {
     if (!isReady(env)) return json({ success: false, message: 'Envoi par e-mail pas encore configuré.' }, 503);
     if (!sameOrigin(request)) return json({ success: false, message: 'Origine refusée.' }, 403);
+    const limited = await rateLimit(env, request, 'form');
+    if (!limited.ok)
+        return new Response(JSON.stringify({ success: false, code: 'rate_limited', message: 'Trop d’envois en peu de temps. Réessayez dans une minute.' }), {
+            status: 429,
+            headers: { 'Content-Type': 'application/json; charset=utf-8', 'Retry-After': String(limited.retryAfter) },
+        });
 
     let form;
     try {
@@ -143,32 +142,7 @@ export async function onRequestPost({ request, env }) {
     });
 
     // ---- Envoi via Resend
-    let res;
-    try {
-        res = await fetch('https://api.resend.com/emails', {
-            method: 'POST',
-            headers: { Authorization: `Bearer ${env.RESEND_API_KEY}`, 'Content-Type': 'application/json' },
-            body: JSON.stringify({
-                from: env.MAIL_FROM,
-                to: String(env.MAIL_TO)
-                    .split(',')
-                    .map((s) => s.trim())
-                    .filter(Boolean),
-                reply_to: `${nom.replace(/[<>"]/g, '')} <${email}>`,
-                subject,
-                html,
-                text,
-                attachments,
-            }),
-        });
-    } catch (e) {
-        return json({ success: false, message: 'Resend injoignable.' }, 502);
-    }
-
-    if (!res.ok) {
-        const detail = oneLine(await res.text().catch(() => ''), 200);
-        console.error('Resend', res.status, detail);
-        return json({ success: false, message: `Resend ${res.status} : ${detail}` }, 502);
-    }
+    const sent = await sendMail(env, { replyName: nom, replyEmail: email, subject, html, text, attachments });
+    if (!sent.ok) return json({ success: false, message: sent.detail }, sent.status);
     return json({ success: true, files: files.length });
 }

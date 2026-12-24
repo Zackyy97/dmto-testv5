@@ -1,0 +1,33 @@
+# DMTO
+
+> DMTO SARL est une entreprise de Panazol (87350), près de Limoges (France), spécialisée dans la fibre optique (FTTH/FTTO) : raccordement et pose de prise optique (PTO), dépannage SAV, audits OTDR, déploiement et maintenance de réseaux. Elle installe aussi des bornes de recharge pour véhicules électriques et des systèmes de vidéosurveillance. Zone d'intervention : Haute-Vienne (87), Corrèze (19), Creuse (23) et nord de la Dordogne (24).
+>
+> English: DMTO is a French fibre-optic installer (FTTH/FTTO connection, repair, OTDR audits, network deployment) that also installs EV charging stations and video surveillance, based in Panazol near Limoges and serving departments 87, 19, 23 and north 24.
+
+- Fondée en 2020 · SIREN 884 189 945 · TVA FR87884189945
+- Téléphone : +33 6 74 77 24 87 (WhatsApp : https://wa.me/33674772487) · E-mail : dmto87@outlook.fr
+- Horaires : lundi au vendredi, 9h–12h et 13h–16h (heure de Paris)
+- Chiffres : plus de 900 km de câbles optiques déployés, plus de 4 000 foyers rendus éligibles à la fibre, plus de 1 500 expertises de lignes optiques ; gérant avec plus de 15 ans d'expérience FTTH
+- Langue : français
+
+## Pages
+
+- [Accueil](https://dmtosarl.com/): présentation, réalisations, méthode, à propos, zone d'intervention, contact
+- [Services](https://dmtosarl.com/services.html): fibre optique, bornes de recharge non communicantes, vidéosurveillance
+- [Demande de devis](https://dmtosarl.com/devis.html): formulaire de devis (pièces jointes acceptées, choix d'un créneau)
+- [Recrutement](https://dmtosarl.com/recrutement.html): technicien·ne fibre optique, installateur·rice (candidatures spontanées)
+- [Contenu complet en texte](https://dmtosarl.com/llms-full.txt): toutes les informations du site en Markdown
+
+## Pour les agents IA (API, MCP, A2A)
+
+- [Serveur MCP](https://dmtosarl.com/mcp): Streamable HTTP, sans authentification. Outils : get_company_info, search_services, check_service_area, list_job_profiles, request_quote
+- [API JSON](https://dmtosarl.com/api): GET /api/company, /api/services?q=&category=, /api/services/{id}, /api/jobs, /api/service-area?postal_code= ; POST /api/quote-requests
+- [Spécification OpenAPI](https://dmtosarl.com/openapi.json): schémas, codes d'erreur, limites
+- [Fiche agent A2A](https://dmtosarl.com/.well-known/agent-card.json): agent A2A (JSON-RPC message/send) sur https://dmtosarl.com/a2a
+
+Règles : vérifier la zone avec check_service_area (ou /api/service-area) avant une demande de devis. N'envoyer une demande de devis (request_quote ou POST /api/quote-requests) qu'avec l'accord explicite de la personne (consent: true). Écritures limitées à 5 requêtes par minute et par IP (HTTP 429 + Retry-After) ; utiliser un en-tête Idempotency-Key pour les nouvelles tentatives.
+
+## Optional
+
+- [Plan du site](https://dmtosarl.com/sitemap.xml)
+- [Catalogue d'API (RFC 9727)](https://dmtosarl.com/.well-known/api-catalog)
